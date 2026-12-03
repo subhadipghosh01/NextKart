@@ -242,7 +242,9 @@
           cart: [],
           savedForLater: [],
           wishlist: [],
-          recentlyViewed: []
+          recentlyViewed: [],
+          hasLocalDraft: false,
+          localDraftAt: 0
         };
       }
 
@@ -288,11 +290,74 @@
         state.users.forEach(u => { if ('password' in u) delete u.password; });
       }
 
-      function saveState() {
+      function saveState(isOwnerChange = false) {
+        if (isOwnerChange) {
+          state.hasLocalDraft = true;
+          state.localDraftAt = Date.now();
+        }
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {
           // Storage quota or restricted iframe sandbox — keep state in memory
+        }
+      }
+
+      function buildPublicCatalogPayload() {
+        const publicConfig = { ...state.config };
+        return {
+          publishedAt: Date.now(),
+          config: publicConfig,
+          features: state.features,
+          categories: state.categories,
+          heroSlides: state.heroSlides,
+          coupons: state.coupons,
+          sizeChart: state.sizeChart,
+          faqs: state.faqs,
+          products: state.products
+        };
+      }
+
+      async function loadLiveCatalog(force = false) {
+        try {
+          const res = await fetch('./products.json?v=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return false;
+          const live = await res.json();
+          if (!live) return false;
+
+          const liveProducts = Array.isArray(live) ? live : (Array.isArray(live.products) ? live.products : null);
+          const publishedAt = (!Array.isArray(live) && Number(live.publishedAt)) ? Number(live.publishedAt) : 0;
+
+          const shouldSync = force || !state.hasLocalDraft || state.products.length === 0 || (publishedAt > (state.localDraftAt || 0));
+          if (!shouldSync) return false;
+
+          if (liveProducts) state.products = liveProducts;
+          if (!Array.isArray(live)) {
+            if (live.config && typeof live.config === 'object') {
+              const safeCfg = { ...live.config };
+              delete safeCfg.ownerPin;
+              state.config = {
+                ...state.config,
+                ...safeCfg,
+                theme: { ...state.config.theme, ...(safeCfg.theme || {}) }
+              };
+            }
+            if (live.features && typeof live.features === 'object') {
+              state.features = { ...state.features, ...live.features };
+            }
+            if (Array.isArray(live.categories) && live.categories.length) state.categories = live.categories;
+            if (Array.isArray(live.heroSlides) && live.heroSlides.length) state.heroSlides = live.heroSlides;
+            if (Array.isArray(live.coupons)) state.coupons = live.coupons;
+            if (Array.isArray(live.sizeChart) && live.sizeChart.length) state.sizeChart = live.sizeChart;
+            if (Array.isArray(live.faqs)) state.faqs = live.faqs;
+          }
+          state.hasLocalDraft = false;
+          if (publishedAt) state.localDraftAt = publishedAt;
+          saveState(false);
+          render();
+          return true;
+        } catch {
+          // Offline or local file:// mode without products.json — fall back to localStorage silently
+          return false;
         }
       }
 
@@ -1379,7 +1444,11 @@
                 <h1 class="text-xl sm:text-2xl font-extrabold">${esc(state.config.brandName)} — Full Store Customizer</h1>
                 <p class="text-xs text-slate-300 mt-0.5">Every change updates your live T-shirt store immediately and saves automatically.</p>
               </div>
-              <div class="flex items-center gap-2.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" data-action="publish-catalog" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                  Publish (products.json)${state.hasLocalDraft ? ' •' : ''}
+                </button>
                 <button type="button" data-action="go-home" class="bg-brand-accent text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Preview Live Store
                 </button>
@@ -1431,6 +1500,17 @@
             <div class="bg-white card-radius border border-slate-200 p-5">
               <div class="text-xs font-semibold text-slate-500">Active Features</div>
               <div class="text-2xl font-extrabold text-brand-accent mt-1">${enabledFeatures} / ${totalFeatures}</div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 card-radius p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-emerald-900">
+              <div class="font-extrabold text-sm mb-0.5">Live GitHub Pages Sync (${state.hasLocalDraft ? 'Unpublished local edits' : 'Synced'})</div>
+              <div>After adding or editing T-shirts, click <strong>Publish (products.json)</strong> and upload the downloaded <code>products.json</code> file to your GitHub repository so all customers see your updates.</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="publish-catalog" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Download products.json</button>
+              <button type="button" data-action="sync-live-catalog" class="bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-3.5 py-2 rounded-xl">Pull Live File</button>
             </div>
           </div>
 
@@ -2402,7 +2482,7 @@
             try {
               const dataUrl = await compressImageFile(file, 360, 0.88);
               state.config.logoUrl = dataUrl;
-              saveState();
+              saveState(true);
               showToast('Logo uploaded & applied!', 'success');
               render();
             } catch {
@@ -2629,13 +2709,13 @@
         else if (action === 'toggle-feature') {
           const key = el.getAttribute('data-key');
           state.features[key] = !state.features[key];
-          saveState();
+          saveState(true);
           showToast(`${key} ${state.features[key] ? 'enabled' : 'disabled'}`);
           render();
         }
         else if (action === 'enable-all-features') {
           Object.keys(state.features).forEach(k => { if (k !== 'maintenanceBanner') state.features[k] = true; });
-          saveState();
+          saveState(true);
           showToast('All core storefront features enabled', 'success');
           render();
         }
@@ -2646,14 +2726,14 @@
             state.config.theme.secondary = pr.secondary;
             state.config.theme.accent = pr.accent;
             state.config.theme.bg = pr.bg;
-            saveState();
+            saveState(true);
             showToast(`Applied "${pr.name}" theme`, 'success');
             render();
           }
         }
         else if (action === 'clear-logo') {
           state.config.logoUrl = '';
-          saveState();
+          saveState(true);
           showToast('Logo removed');
           render();
         }
@@ -2662,7 +2742,7 @@
           if (state.categories.length <= 1) { showToast('Keep at least one T-shirt category', 'error'); return; }
           state.categories = state.categories.filter(c => c !== cat);
           if (ui.selectedCategory === cat) ui.selectedCategory = 'All';
-          saveState();
+          saveState(true);
           showToast(`Removed category "${cat}"`);
           render();
         }
@@ -2672,7 +2752,7 @@
           const id = el.getAttribute('data-id');
           state.heroSlides = state.heroSlides.filter(s => s.id !== id);
           ui.heroIndex = 0;
-          saveState();
+          saveState(true);
           showToast('Hero slide deleted');
           render();
         }
@@ -2689,7 +2769,7 @@
           openConfirm('Delete T-Shirt?', 'This T-shirt will be removed from your storefront.', 'Delete', () => {
             state.products = state.products.filter(x => x.id !== id);
             if (ui.editingProductId === id) { ui.editingProductId = null; ui.editingProductImages = []; }
-            saveState();
+            saveState(true);
             showToast('T-shirt deleted');
           }, true);
         }
@@ -2712,12 +2792,32 @@
         }
         else if (action === 'toggle-coupon') {
           const cp = state.coupons.find(x => x.id === el.getAttribute('data-id'));
-          if (cp) { cp.active = !cp.active; saveState(); render(); }
+          if (cp) { cp.active = !cp.active; saveState(true); render(); }
         }
         else if (action === 'delete-coupon') {
           state.coupons = state.coupons.filter(x => x.id !== el.getAttribute('data-id'));
-          saveState();
+          saveState(true);
           render();
+        }
+        else if (action === 'publish-catalog') {
+          const payload = buildPublicCatalogPayload();
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'products.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          state.hasLocalDraft = false;
+          state.localDraftAt = payload.publishedAt;
+          saveState(false);
+          showToast('products.json downloaded! Upload it to GitHub to go live.', 'success');
+          render();
+        }
+        else if (action === 'sync-live-catalog') {
+          loadLiveCatalog(true).then(ok => {
+            showToast(ok ? 'Synced from live products.json!' : 'No live products.json found on server yet', ok ? 'success' : 'error');
+          });
         }
         else if (action === 'export-backup') {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2798,7 +2898,7 @@
             bg: String(fd.get('themeBg') || '#f8fafc'),
             radius: String(fd.get('themeRadius') || '12px')
           };
-          saveState();
+          saveState(true);
           showToast('Brand & Theme updated live!', 'success');
           render();
         }
@@ -2806,7 +2906,7 @@
           const name = String(fd.get('catName') || '').trim();
           if (name && !state.categories.includes(name)) {
             state.categories.push(name);
-            saveState();
+            saveState(true);
             showToast(`Added "${name}" category`, 'success');
             render();
           }
@@ -2831,7 +2931,7 @@
             state.heroSlides.push(slideData);
             showToast('Hero slide added!', 'success');
           }
-          saveState();
+          saveState(true);
           render();
         }
         else if (form.id === 'ownerProductForm') {
@@ -2870,7 +2970,7 @@
           }
           ui.editingProductId = null;
           ui.editingProductImages = [];
-          saveState();
+          saveState(true);
           render();
         }
         else if (form.id === 'ownerCommerceForm') {
@@ -2879,7 +2979,7 @@
           state.config.deliveryEstimateText = String(fd.get('deliveryEstimateText') || '').trim();
           state.config.upiId = String(fd.get('upiId') || '').trim();
           state.config.upiName = String(fd.get('upiName') || '').trim();
-          saveState();
+          saveState(true);
           showToast('Shipping & UPI settings saved!', 'success');
           render();
         }
@@ -2895,7 +2995,7 @@
             active: true,
             desc: ''
           });
-          saveState();
+          saveState(true);
           showToast(`Coupon ${code} created!`, 'success');
           render();
         }
@@ -2906,7 +3006,7 @@
             length: String(fd.get(`length_${idx}`) || row.length),
             shoulder: String(fd.get(`shoulder_${idx}`) || row.shoulder)
           }));
-          saveState();
+          saveState(true);
           showToast('Size guide updated!', 'success');
           render();
         }
@@ -2915,7 +3015,7 @@
           state.config.city = String(fd.get('city') || '').trim();
           state.config.footerAbout = String(fd.get('footerAbout') || '').trim();
           state.config.copyrightText = String(fd.get('copyrightText') || '').trim();
-          saveState();
+          saveState(true);
           showToast('Policies & footer updated!', 'success');
           render();
         }
@@ -3070,6 +3170,7 @@
 
       render();
       checkHashRoute();
+      loadLiveCatalog(false);
     })();
   </script>
 </body>
