@@ -2,18 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextKart — Premium T-Shirts</title>
-  <meta name="description" content="Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at NextKart. Fast shipping across India, easy 7-day size exchange, UPI & COD available." />
-  <meta property="og:title" content="NextKart — Premium Cotton T-Shirts" />
-  <meta property="og:description" content="Everyday 180–240 GSM bio-washed cotton T-shirts with UPI & COD across India." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>NextKart — Premium Cotton T-Shirts | Free Shipping Across India</title>
+  <meta id="metaDescription" name="description" content="Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at NextKart. Free shipping across India, easy 7-day size exchange, UPI & COD available." />
+  <link id="canonicalLink" rel="canonical" href="https://nextkart.github.io/" />
+  <meta id="ogTitle" property="og:title" content="NextKart — Premium Cotton T-Shirts" />
+  <meta id="ogDescription" property="og:description" content="Everyday 180–240 GSM bio-washed cotton T-shirts with free shipping, UPI & COD across India." />
+  <meta id="ogUrl" property="og:url" content="https://nextkart.github.io/" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script id="structuredData" type="application/ld+json">{}</script>
   <style>
     :root {
       --brand-primary: #111827;
@@ -25,12 +33,25 @@
       --brand-radius: 12px;
     }
     * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--brand-bg);
       color: #0f172a;
       margin: 0;
+      width: 100%;
       -webkit-font-smoothing: antialiased;
+    }
+    #app, main {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    img, svg, video {
+      max-width: 100%;
     }
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -85,6 +106,19 @@
     .toggle-switch[data-on="false"] {
       background-color: #cbd5e1;
     }
+    button, a {
+      touch-action: manipulation;
+    }
+    .overflow-x-auto, .overflow-y-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
     @media print {
       body * { visibility: hidden; }
       #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
@@ -92,7 +126,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen min-h-[100dvh] flex flex-col">
   <div id="app" class="flex-1 flex flex-col"></div>
   <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -196,10 +230,10 @@
             upiId: '8617658372@ybl',
             upiName: 'NextKart Tees',
             ownerPinHash: DEFAULT_PIN_HASH,
-            announcementText: 'Free shipping on T-shirt orders above ₹999 • Use code TEE10 for 10% OFF',
+            announcementText: 'FREE shipping on every T-shirt order across India • Use code TEE10 for 10% OFF',
             maintenanceNotice: 'We are restocking new oversized drops — orders placed today ship within 24 hours.',
-            freeShippingThreshold: 999,
-            shippingCharge: 79,
+            freeShippingThreshold: 0,
+            shippingCharge: 0,
             deliveryEstimateText: '3–5 business days across India',
             returnDays: 7,
             returnPolicyText: 'Easy 7-day size exchange or return on unworn T-shirts with tags intact.',
@@ -252,7 +286,7 @@
             },
             {
               id: 'hero-2',
-              tag: 'FREE SHIPPING ABOVE ₹999',
+              tag: 'FREE SHIPPING ON ALL ORDERS',
               title: 'Fresh Fits, Honest Prices',
               subtitle: 'Pre-shrunk cotton T-shirts with easy 7-day size exchange and fast shipping across India.',
               ctaText: 'Shop Oversized',
@@ -397,6 +431,7 @@
           saveState(false);
           initThirdPartyWidgets();
           render();
+          checkHashRoute();
           return true;
         } catch {
           // Offline or local file:// mode without products.json — fall back to localStorage silently
@@ -463,7 +498,220 @@
         root.style.setProperty('--brand-accent-hover', darkenHex(t.accent || '#ea580c', 0.14));
         root.style.setProperty('--brand-bg', t.bg || '#f8fafc');
         root.style.setProperty('--brand-radius', t.radius || '12px');
-        document.title = `${state.config.brandName} — ${state.config.tagline}`;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', t.primary || '#111827');
+      }
+
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'item';
+      }
+
+      function cleanWhatsApp(num) {
+        return String(num || '').replace(/\D/g, '');
+      }
+
+      function getBaseSiteUrl() {
+        if (window.location && /^https?:/.test(window.location.protocol)) {
+          return window.location.origin + window.location.pathname.replace(/index\.html$/i, '');
+        }
+        const dom = String(state.config.domain || 'https://nextkart.github.io').trim().replace(/^http:\/\//i, 'https://');
+        return dom.endsWith('/') ? dom : dom + '/';
+      }
+
+      function getCurrentSlugHash() {
+        if (ui.view === 'product') {
+          const p = state.products.find(x => x.id === ui.activeProductId);
+          return p ? `#/product/${slugify(p.title)}` : '#/';
+        }
+        if (ui.view === 'home' && ui.selectedCategory !== 'All') {
+          return `#/category/${slugify(ui.selectedCategory)}`;
+        }
+        if (ui.view === 'checkout') return '#/checkout';
+        if (ui.view === 'orders') return '#/orders';
+        if (ui.view === 'wishlist') return '#/wishlist';
+        if (ui.view === 'contact') return '#/contact';
+        if (ui.view === 'owner' && ui.ownerUnlocked) return '#/owner-portal';
+        return '#/';
+      }
+
+      function syncUrlSlug() {
+        try {
+          const desired = getCurrentSlugHash();
+          if (window.location.hash !== desired && !(desired === '#/' && !window.location.hash)) {
+            window.history.replaceState(null, '', desired);
+          }
+        } catch {}
+      }
+
+      function getPageSeoData() {
+        const brand = state.config.brandName || 'NextKart';
+        const tagline = state.config.tagline || 'Premium T-Shirts';
+        const baseUrl = getBaseSiteUrl();
+        const slugHash = getCurrentSlugHash();
+        const canonical = slugHash === '#/' ? baseUrl : baseUrl + slugHash;
+
+        if (ui.view === 'product') {
+          const p = state.products.find(x => x.id === ui.activeProductId);
+          if (p) {
+            const desc = (p.description || `${p.title} in ${p.fabric || '100% Cotton'} (${p.fit || 'Regular'} fit). Free shipping across India.`).slice(0, 155);
+            return {
+              title: `${p.title} — ${formatINR(p.price)} | ${brand}`,
+              description: desc,
+              canonical,
+              product: p,
+              breadcrumbs: [
+                { name: 'Home', url: baseUrl },
+                { name: p.category, url: baseUrl + '#/category/' + slugify(p.category) },
+                { name: p.title, url: canonical }
+              ]
+            };
+          }
+        }
+        if (ui.view === 'home' && ui.selectedCategory !== 'All') {
+          return {
+            title: `${ui.selectedCategory} T-Shirts — Free Shipping | ${brand}`,
+            description: `Browse ${ui.selectedCategory} cotton T-shirts at ${brand}. Pre-shrunk bio-washed fabric, free delivery across India, and 7-day size exchange.`,
+            canonical,
+            breadcrumbs: [
+              { name: 'Home', url: baseUrl },
+              { name: ui.selectedCategory, url: canonical }
+            ]
+          };
+        }
+        if (ui.view === 'checkout') {
+          return {
+            title: `Secure Checkout | ${brand}`,
+            description: `Complete your ${brand} T-shirt order with free shipping across India via UPI or Cash on Delivery.`,
+            canonical,
+            breadcrumbs: [{ name: 'Home', url: baseUrl }, { name: 'Checkout', url: canonical }]
+          };
+        }
+        if (ui.view === 'orders') {
+          return {
+            title: `Your Orders & Tracking | ${brand}`,
+            description: `View your ${brand} T-shirt orders, print invoices, or cancel within 24 hours.`,
+            canonical,
+            breadcrumbs: [{ name: 'Home', url: baseUrl }, { name: 'Orders', url: canonical }]
+          };
+        }
+        if (ui.view === 'wishlist') {
+          return {
+            title: `Saved T-Shirts Wishlist | ${brand}`,
+            description: `View your saved favorite cotton T-shirts at ${brand}.`,
+            canonical,
+            breadcrumbs: [{ name: 'Home', url: baseUrl }, { name: 'Wishlist', url: canonical }]
+          };
+        }
+        if (ui.view === 'contact') {
+          return {
+            title: `Contact Us — Support & Order Help | ${brand}`,
+            description: `Contact ${brand} via WhatsApp, email, or our support form for sizing help, order tracking, and size exchanges.`,
+            canonical,
+            breadcrumbs: [{ name: 'Home', url: baseUrl }, { name: 'Contact Us', url: canonical }]
+          };
+        }
+        if (ui.view === 'owner') {
+          return {
+            title: `Owner Portal | ${brand}`,
+            description: `Store administration dashboard for ${brand}.`,
+            canonical,
+            breadcrumbs: [{ name: 'Home', url: baseUrl }, { name: 'Owner Portal', url: canonical }]
+          };
+        }
+        return {
+          title: `${brand} — ${tagline} | Free Shipping Across India`,
+          description: `Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at ${brand}. Free shipping across India, easy ${state.config.returnDays}-day size exchange, UPI & COD available.`,
+          canonical: baseUrl,
+          breadcrumbs: [{ name: 'Home', url: baseUrl }]
+        };
+      }
+
+      function updateSeoAndStructuredData() {
+        const seo = getPageSeoData();
+        document.title = seo.title;
+        const metaDesc = document.getElementById('metaDescription');
+        if (metaDesc) metaDesc.setAttribute('content', seo.description);
+        const canon = document.getElementById('canonicalLink');
+        if (canon) canon.setAttribute('href', seo.canonical);
+        const ogT = document.getElementById('ogTitle');
+        if (ogT) ogT.setAttribute('content', seo.title);
+        const ogD = document.getElementById('ogDescription');
+        if (ogD) ogD.setAttribute('content', seo.description);
+        const ogU = document.getElementById('ogUrl');
+        if (ogU) ogU.setAttribute('content', seo.canonical);
+
+        const sdEl = document.getElementById('structuredData');
+        if (!sdEl) return;
+        const baseUrl = getBaseSiteUrl();
+        const graph = [
+          {
+            '@type': 'Organization',
+            name: state.config.brandName,
+            url: baseUrl,
+            email: state.config.email,
+            contactPoint: {
+              '@type': 'ContactPoint',
+              telephone: '+' + cleanWhatsApp(state.config.whatsapp),
+              contactType: 'customer service',
+              areaServed: 'IN'
+            }
+          },
+          {
+            '@type': 'WebSite',
+            name: state.config.brandName,
+            url: baseUrl
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: seo.breadcrumbs.map((b, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: b.name,
+              item: b.url
+            }))
+          }
+        ];
+
+        if (seo.product) {
+          const p = seo.product;
+          const prodSchema = {
+            '@type': 'Product',
+            name: p.title,
+            description: p.description || `${p.title} — ${p.fabric || '100% Cotton'}`,
+            sku: p.id,
+            brand: { '@type': 'Brand', name: p.brand || state.config.brandName },
+            category: p.category,
+            offers: {
+              '@type': 'Offer',
+              url: seo.canonical,
+              priceCurrency: 'INR',
+              price: Number(p.price || 0),
+              availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              shippingDetails: {
+                '@type': 'OfferShippingDetails',
+                shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
+                shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' }
+              }
+            }
+          };
+          if (p.images && p.images[0] && /^https?:/.test(p.images[0])) {
+            prodSchema.image = p.images.filter(im => /^https?:/.test(im));
+          }
+          if (p.reviews && p.reviews.length) {
+            prodSchema.aggregateRating = {
+              '@type': 'AggregateRating',
+              ratingValue: getAvgRating(p),
+              reviewCount: p.reviews.length
+            };
+          }
+          graph.push(prodSchema);
+        }
+
+        sdEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
       }
 
       let loadedGaId = '';
@@ -559,7 +807,11 @@
               canvas.height = h;
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
+              let out = canvas.toDataURL('image/webp', quality);
+              if (!out || !out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/jpeg', quality);
+              }
+              resolve(out);
             };
             img.src = reader.result;
           };
@@ -651,9 +903,45 @@
       }
 
       function checkHashRoute() {
-        const h = window.location.hash;
+        const h = decodeURIComponent(window.location.hash || '');
         if (h === '#/owner-portal' || h === '#/owner-login') {
           openOwnerGate();
+          return;
+        }
+        if (h.startsWith('#/product/')) {
+          const slug = h.slice('#/product/'.length).replace(/\/+$/, '');
+          const match = state.products.find(p => slugify(p.title) === slug || p.id === slug);
+          if (match) {
+            ui.view = 'product';
+            ui.activeProductId = match.id;
+            ui.productDetail = {
+              imgIndex: 0,
+              size: (match.sizes && match.sizes[0]) || 'M',
+              color: (match.colors && match.colors[0]) || 'Default',
+              qty: 1
+            };
+            render();
+          }
+          return;
+        }
+        if (h.startsWith('#/category/')) {
+          const slug = h.slice('#/category/'.length).replace(/\/+$/, '');
+          const catMatch = state.categories.find(c => slugify(c) === slug);
+          ui.view = 'home';
+          ui.selectedCategory = catMatch || 'All';
+          render();
+          return;
+        }
+        if (h === '#/checkout') { ui.view = 'checkout'; render(); return; }
+        if (h === '#/orders') { ui.view = 'orders'; render(); return; }
+        if (h === '#/wishlist') { ui.view = 'wishlist'; render(); return; }
+        if (h === '#/contact') { ui.view = 'contact'; render(); return; }
+        if (h === '#/' || h === '') {
+          if (ui.view !== 'home' || ui.selectedCategory !== 'All') {
+            ui.view = 'home';
+            ui.selectedCategory = 'All';
+            render();
+          }
         }
       }
 
@@ -680,17 +968,17 @@
         const showImg = c.logoUrl && (c.logoMode === 'both' || c.logoMode === 'image');
         const showText = !c.logoUrl || c.logoMode === 'both' || c.logoMode === 'text';
         return `
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2 min-w-0">
             ${showImg
-              ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.brandName)}" class="${compact ? 'h-8' : 'h-9'} w-auto max-w-[140px] object-contain rounded-lg" />`
-              : `<div class="w-9 h-9 rounded-lg bg-brand-accent flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
-                   <i data-lucide="shirt" class="w-5 h-5"></i>
+              ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.brandName)} logo" decoding="async" class="${compact ? 'h-7 sm:h-8' : 'h-8 sm:h-9'} w-auto max-w-[110px] sm:max-w-[140px] object-contain rounded-lg shrink-0" />`
+              : `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-accent flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-sm shrink-0">
+                   <i data-lucide="shirt" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                  </div>`
             }
             ${showText ? `
-              <div class="leading-tight text-left">
-                <div class="font-display font-extrabold ${compact ? 'text-base' : 'text-lg'} tracking-tight text-white">${esc(c.brandName)}</div>
-                <div class="text-[11px] text-slate-300 font-medium tracking-wide">${esc(c.tagline)}</div>
+              <div class="leading-tight text-left min-w-0">
+                <div class="font-display font-extrabold ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} tracking-tight text-white truncate">${esc(c.brandName)}</div>
+                <div class="hidden sm:block text-[11px] text-slate-300 font-medium tracking-wide truncate">${esc(c.tagline)}</div>
               </div>
             ` : ''}
           </div>
@@ -715,9 +1003,9 @@
               <span>${esc(c.announcementText)}</span>
             </div>
           ` : ''}
-          <header class="bg-brand-primary text-white sticky top-0 z-40 shadow-md">
-            <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3 md:gap-6">
-              <button type="button" data-action="go-home" class="shrink-0 focus:outline-none">
+          <header class="bg-brand-primary text-white sticky top-0 z-40 shadow-md w-full">
+            <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-3 md:gap-6">
+              <button type="button" data-action="go-home" class="min-w-0 shrink focus:outline-none">
                 ${renderBrandLogo()}
               </button>
 
@@ -735,7 +1023,7 @@
                 </div>
               ` : '<div class="flex-1"></div>'}
 
-              <div class="flex items-center gap-1.5 sm:gap-3 ml-auto">
+              <div class="flex items-center gap-1 sm:gap-2.5 ml-auto shrink-0">
                 ${f.sizeGuide ? `
                   <button type="button" data-action="open-size-guide" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
                     <i data-lucide="ruler" class="w-3.5 h-3.5"></i> Size Guide
@@ -745,33 +1033,32 @@
                   <i data-lucide="package" class="w-4 h-4"></i> Orders
                 </button>
                 ${f.wishlist ? `
-                  <button type="button" data-action="go-wishlist" class="relative p-2 rounded-lg hover:bg-white/10 transition ${ui.view === 'wishlist' ? 'bg-white/15' : ''}" aria-label="Wishlist">
-                    <i data-lucide="heart" class="w-5 h-5"></i>
+                  <button type="button" data-action="go-wishlist" class="relative p-1.5 sm:p-2 rounded-lg hover:bg-white/10 transition ${ui.view === 'wishlist' ? 'bg-white/15' : ''}" aria-label="Wishlist">
+                    <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     ${wishCount ? `<span class="absolute -top-0.5 -right-0.5 bg-brand-accent text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">${wishCount}</span>` : ''}
                   </button>
                 ` : ''}
                 ${f.customerAccounts ? (ui.currentUser ? `
-                  <button type="button" data-action="open-auth" class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
-                    <i data-lucide="user" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">${esc(ui.currentUser.name.split(' ')[0])}</span>
+                  <button type="button" data-action="open-auth" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+                    <i data-lucide="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span class="max-w-[64px] sm:max-w-none truncate">${esc(ui.currentUser.name.split(' ')[0])}</span>
                   </button>
                 ` : `
-                  <div class="inline-flex items-center gap-1.5">
-                    <button type="button" data-action="open-login" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition">
-                      <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                  <div class="inline-flex items-center gap-1 sm:gap-1.5">
+                    <button type="button" data-action="open-login" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-white/25 hover:bg-white/10 transition whitespace-nowrap">
+                      <i data-lucide="log-in" class="hidden sm:inline w-3.5 h-3.5"></i>
                       <span>Login</span>
                     </button>
-                    <button type="button" data-action="open-signup" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 sm:px-3 py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition">
-                      <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                      <span class="hidden sm:inline">Sign Up</span>
-                      <span class="sm:hidden">Join</span>
+                    <button type="button" data-action="open-signup" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">
+                      <i data-lucide="user-plus" class="hidden sm:inline w-3.5 h-3.5"></i>
+                      <span>Sign Up</span>
                     </button>
                   </div>
                 `) : ''}
-                <button type="button" data-action="open-cart" class="relative inline-flex items-center gap-1.5 bg-brand-accent text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
-                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <button type="button" data-action="open-cart" class="relative inline-flex items-center gap-1 sm:gap-1.5 bg-brand-accent text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+                  <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                   <span class="hidden sm:inline">Cart</span>
-                  <span class="bg-black/25 px-1.5 py-0.5 rounded-md text-[11px]">${cartCount}</span>
+                  <span class="bg-black/25 px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px]">${cartCount}</span>
                 </button>
               </div>
             </div>
@@ -812,6 +1099,28 @@
         `;
       }
 
+      function renderBreadcrumbs(items) {
+        if (!items || items.length < 2) return '';
+        return `
+          <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-500">
+            <ol class="flex flex-wrap items-center gap-1.5">
+              ${items.map((it, idx) => {
+                const isLast = idx === items.length - 1;
+                return `
+                  <li class="inline-flex items-center gap-1.5">
+                    ${idx > 0 ? '<i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>' : ''}
+                    ${isLast
+                      ? `<span class="font-semibold text-slate-800 truncate max-w-[220px] sm:max-w-none" aria-current="page">${esc(it.label)}</span>`
+                      : `<button type="button" ${it.attrs} class="hover:text-brand-accent hover:underline transition">${esc(it.label)}</button>`
+                    }
+                  </li>
+                `;
+              }).join('')}
+            </ol>
+          </nav>
+        `;
+      }
+
       function renderHero() {
         if (!state.features.heroCarousel || !state.heroSlides.length) return '';
         const idx = ui.heroIndex % state.heroSlides.length;
@@ -819,7 +1128,7 @@
         return `
           <section class="max-w-7xl mx-auto px-4 pt-5 pb-2 w-full">
             <div class="relative overflow-hidden card-radius min-h-[260px] sm:min-h-[340px] flex items-center shadow-lg bg-slate-900">
-              ${slide.image ? `<img src="${esc(slide.image)}" alt="${esc(slide.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />` : ''}
+              ${slide.image ? `<img src="${esc(slide.image)}" alt="${esc(slide.title)} — ${esc(state.config.brandName)} banner" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center" />` : ''}
               <div class="absolute inset-0" style="background:${esc(slide.bgGradient || 'linear-gradient(115deg, rgba(17,24,39,0.9), rgba(17,24,39,0.4))')}"></div>
               <div class="relative z-10 max-w-xl p-6 sm:p-10 text-white">
                 <span class="inline-block text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 mb-3">
@@ -863,7 +1172,7 @@
         return `
           <article class="bg-white card-radius border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col group">
             <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" data-action="open-product" data-id="${esc(p.id)}">
-              ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />` : `<div class="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1.5"><i data-lucide="shirt" class="w-10 h-10 opacity-50"></i><span class="text-[11px] font-medium">No photo added</span></div>`}
+              ${img ? `<img src="${esc(img)}" alt="${esc(p.title)} — ${esc(p.fit || 'Regular')} fit cotton T-shirt" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />` : `<div class="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1.5"><i data-lucide="shirt" class="w-10 h-10 opacity-50"></i><span class="text-[11px] font-medium">No photo added</span></div>`}
               <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
                 ${p.badge ? `<span class="bg-brand-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">${esc(p.badge)}</span>` : ''}
                 ${disc > 0 ? `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-fit">${disc}% OFF</span>` : ''}
@@ -892,7 +1201,11 @@
               <h3 data-action="open-product" data-id="${esc(p.id)}" class="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-1.5 cursor-pointer hover:text-brand-accent transition line-clamp-2">
                 ${esc(p.title)}
               </h3>
-              <p class="text-xs text-slate-500 mb-2.5 line-clamp-1">${esc(p.fabric || '100% Cotton')}</p>
+              <p class="text-xs text-slate-500 mb-1.5 line-clamp-1">${esc(p.fabric || '100% Cotton')}</p>
+              <p class="text-[11px] font-semibold text-emerald-700 mb-2.5 inline-flex items-center gap-1">
+                <i data-lucide="truck" class="w-3 h-3 shrink-0"></i>
+                <span>${esc(p.deliveryNote || `Free delivery in ${p.deliveryDays || 3}–${(p.deliveryDays || 3) + 2} days`)}</span>
+              </p>
 
               <div class="flex flex-wrap gap-1 mb-3">
                 ${(p.sizes || ['S','M','L','XL']).slice(0, 6).map(sz => `
@@ -954,12 +1267,23 @@
           ${renderHero()}
 
           <section class="max-w-7xl mx-auto px-4 py-6 w-full">
+            ${ui.selectedCategory !== 'All' ? renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="select-category" data-cat="All"' },
+              { label: ui.selectedCategory }
+            ]) : ''}
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
               <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                  ${ui.selectedCategory === 'All' ? 'All T-Shirts' : esc(ui.selectedCategory)}
-                  <span class="text-sm font-medium text-slate-400 ml-1">(${products.length})</span>
-                </h2>
+                ${!(state.features.heroCarousel && state.heroSlides.length) ? `
+                  <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    ${ui.selectedCategory === 'All' ? `${esc(state.config.brandName)} — All T-Shirts` : `${esc(ui.selectedCategory)} T-Shirts`}
+                    <span class="text-sm font-medium text-slate-400 ml-1">(${products.length})</span>
+                  </h1>
+                ` : `
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    ${ui.selectedCategory === 'All' ? 'All T-Shirts' : esc(ui.selectedCategory)}
+                    <span class="text-sm font-medium text-slate-400 ml-1">(${products.length})</span>
+                  </h2>
+                `}
                 ${ui.searchQuery ? `<p class="text-xs text-slate-500 mt-0.5">Showing results for "${esc(ui.searchQuery)}"</p>` : ''}
               </div>
 
@@ -1023,7 +1347,7 @@
               </div>
               <div class="bg-white card-radius border border-slate-200/80 p-4 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-brand-accent shrink-0"><i data-lucide="truck" class="w-5 h-5"></i></div>
-                <div><div class="font-bold text-xs text-slate-900">Free Shipping ${formatINR(state.config.freeShippingThreshold)}+</div><div class="text-[11px] text-slate-500">${esc(state.config.deliveryEstimateText)}</div></div>
+                <div><div class="font-bold text-xs text-slate-900">${state.config.shippingCharge > 0 && state.config.freeShippingThreshold > 0 ? `Free Shipping ${formatINR(state.config.freeShippingThreshold)}+` : 'Free Shipping Always'}</div><div class="text-[11px] text-slate-500">${esc(state.config.deliveryEstimateText)}</div></div>
               </div>
               <div class="bg-white card-radius border border-slate-200/80 p-4 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-brand-accent shrink-0"><i data-lucide="refresh-cw" class="w-5 h-5"></i></div>
@@ -1077,16 +1401,18 @@
 
         return `
           <section class="max-w-7xl mx-auto px-4 py-6 w-full fade-in">
-            <button type="button" data-action="go-home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 mb-5">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All T-Shirts
-            </button>
+            ${renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="go-home"' },
+              { label: p.category, attrs: `data-action="select-category" data-cat="${esc(p.category)}"` },
+              { label: p.title }
+            ])}
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white card-radius border border-slate-200 p-5 sm:p-8 shadow-sm">
               <!-- Gallery -->
               <div class="lg:col-span-6 space-y-3">
                 <div class="relative aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden ${activeImg ? 'cursor-zoom-in' : ''}" ${activeImg ? `data-action="open-lightbox" data-img="${esc(activeImg)}"` : ''}>
                   ${activeImg
-                    ? `<img src="${esc(activeImg)}" alt="${esc(p.title)}" class="w-full h-full object-cover" />
+                    ? `<img src="${esc(activeImg)}" alt="${esc(p.title)} — main product photo" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
                        <span class="absolute bottom-3 right-3 bg-black/60 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg inline-flex items-center gap-1">
                          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom
                        </span>`
@@ -1098,7 +1424,7 @@
                     ${images.map((im, idx) => `
                       <button type="button" data-action="pd-img" data-idx="${idx}"
                         class="w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 ${idx === ui.productDetail.imgIndex ? 'border-brand-accent' : 'border-slate-200'}">
-                        <img src="${esc(im)}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                        <img src="${esc(im)}" alt="${esc(p.title)} — view ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
                       </button>
                     `).join('')}
                   </div>
@@ -1196,6 +1522,14 @@
                     <i data-lucide="message-circle" class="w-4 h-4"></i> Order Directly on WhatsApp
                   </button>
                 ` : ''}
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 mb-4 flex items-start gap-2.5">
+                  <i data-lucide="truck" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                  <div class="text-xs text-emerald-900">
+                    <div class="font-bold">FREE Shipping • Estimated Delivery: ${esc(p.deliveryNote || `${p.deliveryDays || 3}–${(p.deliveryDays || 3) + 2} business days`)}</div>
+                    <div class="text-[11px] text-emerald-700 mt-0.5">Dispatched within 24 hours with tracking updates.</div>
+                  </div>
+                </div>
 
                 ${f.pincodeChecker ? `
                   <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-5">
@@ -1326,9 +1660,10 @@
 
         return `
           <section class="max-w-6xl mx-auto px-4 py-8 w-full fade-in">
-            <button type="button" data-action="go-home" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 mb-5">
-              <i data-lucide="arrow-left" class="w-4 h-4"></i> Continue Shopping
-            </button>
+            ${renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="go-home"' },
+              { label: 'Checkout' }
+            ])}
             <h1 class="text-2xl font-extrabold text-slate-900 mb-6">Checkout</h1>
 
             <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -1414,7 +1749,7 @@
                       if (!p) return '';
                       return `
                         <div class="flex items-center gap-3 text-xs">
-                          ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" class="w-12 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-5 h-5"></i></div>`}
+                          ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)} checkout thumbnail" loading="lazy" decoding="async" class="w-12 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-5 h-5"></i></div>`}
                           <div class="flex-1 min-w-0">
                             <div class="font-bold text-slate-800 truncate">${esc(p.title)}</div>
                             <div class="text-slate-500">Size: ${esc(item.size)} • ${esc(item.color)} × ${item.qty}</div>
@@ -1445,6 +1780,10 @@
       function renderOrders() {
         return `
           <section class="max-w-5xl mx-auto px-4 py-8 w-full fade-in">
+            ${renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="go-home"' },
+              { label: 'Orders' }
+            ])}
             <div class="flex items-center justify-between mb-6">
               <h1 class="text-2xl font-extrabold text-slate-900">Your Orders (${state.orders.length})</h1>
               <button type="button" data-action="go-home" class="text-xs font-bold text-brand-accent hover:underline">← Back to Shop</button>
@@ -1496,6 +1835,10 @@
         const items = state.products.filter(p => state.wishlist.includes(p.id));
         return `
           <section class="max-w-7xl mx-auto px-4 py-8 w-full fade-in">
+            ${renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="go-home"' },
+              { label: 'Saved Wishlist' }
+            ])}
             <div class="flex items-center justify-between mb-6">
               <h1 class="text-2xl font-extrabold text-slate-900">Saved T-Shirts (${items.length})</h1>
               <button type="button" data-action="go-home" class="text-xs font-bold text-brand-accent hover:underline">← Back to Shop</button>
@@ -1511,6 +1854,90 @@
                 <button type="button" data-action="go-home" class="bg-brand-accent text-white text-xs font-bold px-5 py-2.5 rounded-xl">Shop T-Shirts</button>
               </div>
             `}
+          </section>
+        `;
+      }
+
+      function renderContactView() {
+        const c = state.config;
+        const waNum = cleanWhatsApp(c.whatsapp);
+        return `
+          <section class="max-w-5xl mx-auto px-4 py-8 w-full fade-in">
+            ${renderBreadcrumbs([
+              { label: 'Home', attrs: 'data-action="go-home"' },
+              { label: 'Contact Us' }
+            ])}
+            <div class="mb-6">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">Contact ${esc(c.brandName)}</h1>
+              <p class="text-sm text-slate-500">Questions about sizing, bulk orders, delivery, or exchanges? Reach us directly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 space-y-4">
+                <a href="https://wa.me/${esc(waNum)}?text=${encodeURIComponent('Hi ' + c.brandName + ', I need help with an order.')}" target="_blank" rel="noopener noreferrer"
+                  class="bg-white card-radius border border-slate-200 p-5 flex items-start gap-3.5 hover:border-emerald-400 transition shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-900">WhatsApp Support</div>
+                    <div class="text-xs text-emerald-700 font-semibold mt-0.5">+${esc(waNum)}</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Fastest replies for order tracking & size exchanges.</div>
+                  </div>
+                </a>
+
+                <a href="mailto:${esc(c.email)}?subject=${encodeURIComponent(c.brandName + ' Support Inquiry')}"
+                  class="bg-white card-radius border border-slate-200 p-5 flex items-start gap-3.5 hover:border-slate-400 transition shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-accent flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-900">Email Support</div>
+                    <div class="text-xs text-slate-700 font-semibold mt-0.5 break-all">${esc(c.email)}</div>
+                    <div class="text-[11px] text-slate-500 mt-1">We typically respond within 24 hours.</div>
+                  </div>
+                </a>
+
+                <div class="bg-white card-radius border border-slate-200 p-5 flex items-start gap-3.5 shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-accent flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900">Service Coverage & Hours</div>
+                    <div class="text-xs text-slate-600 mt-0.5">${esc(c.city)}</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Mon – Sat: 10:00 AM – 8:00 PM IST</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 bg-white card-radius border border-slate-200 p-6 shadow-sm">
+                <h2 class="text-base font-extrabold text-slate-900 mb-4">Send Us a Message</h2>
+                <form id="contactForm" class="space-y-4">
+                  ${HONEYPOT_FIELD}
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
+                      <input name="name" required value="${esc(ui.currentUser ? ui.currentUser.name : '')}" placeholder="Full name" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-600 mb-1">Phone / WhatsApp *</label>
+                      <input name="phone" required value="${esc(ui.currentUser ? ui.currentUser.phone : '')}" placeholder="10-digit mobile number" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Topic</label>
+                    <select name="topic" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white">
+                      <option value="Order Inquiry">Order Status / Tracking</option>
+                      <option value="Size & Fit Help">Size & Fit Help</option>
+                      <option value="Size Exchange / Return">7-Day Size Exchange / Return</option>
+                      <option value="Bulk Order">Bulk / Custom Order</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Message *</label>
+                    <textarea name="message" required rows="4" placeholder="Include your Order ID (NK-XXXXXX) if asking about an order..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                  </div>
+                  <button type="submit" class="w-full sm:w-auto bg-brand-accent text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm inline-flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> Send via WhatsApp
+                  </button>
+                </form>
+              </div>
+            </div>
           </section>
         `;
       }
@@ -1838,7 +2265,7 @@
                 <div class="space-y-3 mb-5">
                   ${state.heroSlides.map((s, idx) => `
                     <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
-                      ${s.image ? `<img src="${esc(s.image)}" alt="" class="w-20 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-20 h-12 rounded-lg shrink-0" style="background:${esc(s.bgGradient)}"></div>`}
+                      ${s.image ? `<img src="${esc(s.image)}" alt="Hero slide preview: ${esc(s.title)}" loading="lazy" decoding="async" class="w-20 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-20 h-12 rounded-lg shrink-0" style="background:${esc(s.bgGradient)}"></div>`}
                       <div class="flex-1 min-w-0">
                         <div class="text-xs font-bold text-slate-900 truncate">${esc(s.title)}</div>
                         <div class="text-[11px] text-slate-500 truncate">${esc(s.tag)} → ${esc(s.ctaCategory)}</div>
@@ -1895,7 +2322,7 @@
               <div class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1">
                 ${state.products.map(p => `
                   <div class="flex items-center gap-3 p-3 rounded-xl border ${ui.editingProductId === p.id ? 'border-brand-accent bg-orange-50/40' : 'border-slate-200 bg-slate-50/60'}">
-                    ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="" class="w-14 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-14 h-12 rounded-lg bg-slate-200/70 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-5 h-5"></i></div>`}
+                    ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="Admin preview: ${esc(p.title)}" loading="lazy" decoding="async" class="w-14 h-12 rounded-lg object-cover shrink-0" />` : `<div class="w-14 h-12 rounded-lg bg-slate-200/70 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-5 h-5"></i></div>`}
                     <div class="flex-1 min-w-0">
                       <div class="text-xs font-bold text-slate-900 truncate">${esc(p.title)}</div>
                       <div class="text-[11px] text-slate-500">${esc(p.category)} • ${formatINR(p.price)} • Stock: ${p.stock}</div>
@@ -1951,6 +2378,14 @@
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Badge (optional)</label>
                     <input name="badge" value="${esc(ep ? ep.badge : 'New Drop')}" placeholder="Bestseller / New Drop" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
                   </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Estimated Delivery (Days) *</label>
+                    <input name="deliveryDays" type="number" min="1" max="30" required value="${ep && ep.deliveryDays ? ep.deliveryDays : 3}" placeholder="e.g., 3" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Note (optional)</label>
+                    <input name="deliveryNote" value="${esc(ep && ep.deliveryNote ? ep.deliveryNote : '')}" placeholder="e.g., Free delivery in 3–5 days" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                  </div>
                   <div class="sm:col-span-2">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Available Sizes</label>
                     <div class="flex flex-wrap gap-2">
@@ -1981,7 +2416,7 @@
                     <div class="flex flex-wrap gap-2 mb-2.5">
                       ${currentImgs.map((im, idx) => `
                         <div class="relative w-20 h-16 rounded-lg overflow-hidden border border-slate-200">
-                          <img src="${esc(im)}" alt="" class="w-full h-full object-cover" />
+                          <img src="${esc(im)}" alt="Uploaded T-shirt photo ${idx + 1}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
                           <button type="button" data-action="remove-prod-img" data-idx="${idx}" class="absolute top-0.5 right-0.5 bg-black/70 text-white w-5 h-5 rounded-full text-[10px] font-bold">×</button>
                         </div>
                       `).join('')}
@@ -2163,10 +2598,10 @@
         if (!ui.cartOpen) return '';
         const totals = getCartTotals();
         const f = state.features;
-        const pct = Math.min(100, Math.round((totals.subtotal / Math.max(1, totals.freeThreshold)) * 100));
+        const pct = totals.freeThreshold <= 0 ? 100 : Math.min(100, Math.round((totals.subtotal / Math.max(1, totals.freeThreshold)) * 100));
 
         return `
-          <div class="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs fade-in" data-backdrop="close-cart">
+          <div class="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm fade-in" data-backdrop="close-cart">
             <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
               <div class="p-4 border-b border-slate-200 flex items-center justify-between">
                 <h2 class="font-extrabold text-base text-slate-900">Your T-Shirt Bag (${state.cart.reduce((s, i) => s + i.qty, 0)})</h2>
@@ -2192,7 +2627,7 @@
                   if (!p) return '';
                   return `
                     <div class="flex gap-3 p-3 rounded-xl border border-slate-200">
-                      ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" class="w-16 h-16 rounded-lg object-cover shrink-0" />` : `<div class="w-16 h-16 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-6 h-6"></i></div>`}
+                      ${(p.images && p.images[0]) ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)} in cart" loading="lazy" decoding="async" class="w-16 h-16 rounded-lg object-cover shrink-0" />` : `<div class="w-16 h-16 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="shirt" class="w-6 h-6"></i></div>`}
                       <div class="flex-1 min-w-0">
                         <div class="font-bold text-xs text-slate-900 line-clamp-1">${esc(p.title)}</div>
                         <div class="text-[11px] text-slate-500 mb-2">Size: ${esc(item.size)} • ${esc(item.color)}</div>
@@ -2270,7 +2705,7 @@
           return Math.round(num * 2.54) + ' cm';
         };
         return `
-          <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 fade-in" data-backdrop="close-size-guide">
+          <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 fade-in" data-backdrop="close-size-guide">
             <div class="bg-white card-radius max-w-lg w-full p-6 shadow-2xl">
               <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-extrabold text-slate-900">T-Shirt Size Guide</h2>
@@ -2279,8 +2714,8 @@
               <div class="flex items-center justify-between mb-4">
                 <p class="text-xs text-slate-500">Garment measurements (tolerance ±0.5").</p>
                 <div class="inline-flex bg-slate-100 rounded-lg p-0.5 text-xs font-bold">
-                  <button type="button" data-action="size-unit" data-unit="in" class="px-2.5 py-1 rounded-md ${ui.sizeUnit === 'in' ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500'}">Inches</button>
-                  <button type="button" data-action="size-unit" data-unit="cm" class="px-2.5 py-1 rounded-md ${ui.sizeUnit === 'cm' ? 'bg-white shadow-xs text-slate-900' : 'text-slate-500'}">CM</button>
+                  <button type="button" data-action="size-unit" data-unit="in" class="px-2.5 py-1 rounded-md ${ui.sizeUnit === 'in' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}">Inches</button>
+                  <button type="button" data-action="size-unit" data-unit="cm" class="px-2.5 py-1 rounded-md ${ui.sizeUnit === 'cm' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}">CM</button>
                 </div>
               </div>
               <table class="w-full text-xs sm:text-sm border-collapse">
@@ -2311,7 +2746,7 @@
       function renderOwnerPinModal() {
         if (!ui.ownerPinModalOpen) return '';
         return `
-          <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 fade-in" data-backdrop="close-owner-pin">
+          <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 fade-in" data-backdrop="close-owner-pin">
             <div class="bg-white card-radius max-w-sm w-full p-6 shadow-2xl">
               <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2 font-extrabold text-slate-900">
@@ -2333,7 +2768,7 @@
       function renderAuthModal() {
         if (!ui.authModalOpen) return '';
         return `
-          <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 fade-in" data-backdrop="close-auth">
+          <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 fade-in" data-backdrop="close-auth">
             <div class="bg-white card-radius max-w-sm w-full p-6 shadow-2xl">
               <div class="flex items-center justify-between mb-4">
                 <h2 class="text-lg font-extrabold text-slate-900">${ui.currentUser ? 'Your Account' : (ui.authTab === 'login' ? 'Sign In' : 'Create Account')}</h2>
@@ -2458,13 +2893,13 @@
           body = `
             <p><strong>Shipping Coverage:</strong> ${esc(c.city)}.</p>
             <p><strong>Dispatch & Delivery:</strong> ${esc(c.shippingPolicyText)} Estimated delivery time is <strong>${esc(c.deliveryEstimateText)}</strong>.</p>
-            <p><strong>Shipping Charges:</strong> Free shipping on orders of <strong>${formatINR(c.freeShippingThreshold)}</strong> or above. Orders below that carry a flat shipping fee of <strong>${formatINR(c.shippingCharge)}</strong>.</p>
+            <p><strong>Shipping Charges:</strong> ${Number(c.shippingCharge) > 0 && Number(c.freeShippingThreshold) > 0 ? `Free shipping on orders of <strong>${formatINR(c.freeShippingThreshold)}</strong> or above. Orders below that carry a flat shipping fee of <strong>${formatINR(c.shippingCharge)}</strong>.` : '<strong>FREE shipping on every item</strong> across India — no minimum order value required.'}</p>
             <p><strong>Returns & Size Exchange:</strong> ${esc(c.returnPolicyText)} Return/exchange requests must be raised within <strong>${esc(c.returnDays)} days</strong> of delivery via WhatsApp (+${esc(c.whatsapp)}) or email (${esc(c.email)}).</p>
           `;
         }
 
         return `
-          <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 fade-in" data-backdrop="close-policy">
+          <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 fade-in" data-backdrop="close-policy">
             <div class="bg-white card-radius max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl">
               <div class="p-5 border-b border-slate-200 flex items-center justify-between">
                 <h2 class="text-lg font-extrabold text-slate-900">${esc(title)}</h2>
@@ -2485,7 +2920,7 @@
         if (!ui.lightboxImg) return '';
         return `
           <div class="fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out" data-action="close-lightbox">
-            <img src="${esc(ui.lightboxImg)}" alt="Zoomed T-Shirt" class="max-h-[90vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
+            <img src="${esc(ui.lightboxImg)}" alt="Zoomed view of ${esc((state.products.find(x => x.id === ui.activeProductId) || {}).title || state.config.brandName + ' T-shirt')}" decoding="async" class="max-h-[90vh] max-w-[92vw] object-contain rounded-xl shadow-2xl" />
           </div>
         `;
       }
@@ -2494,11 +2929,21 @@
         const c = state.config;
         return `
           <footer class="bg-brand-primary text-slate-300 mt-auto pb-20 md:pb-0">
-            <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
-              <div class="md:col-span-2">
+            <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+              <div>
                 ${renderBrandLogo(true)}
                 <p class="text-xs text-slate-400 mt-3 max-w-md leading-relaxed">${esc(c.footerAbout)}</p>
                 <p class="text-xs text-slate-400 mt-2">Serving: ${esc(c.city)}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Quick Links</h4>
+                <ul class="space-y-1.5 text-xs">
+                  <li><button type="button" data-action="go-home" class="hover:text-white transition">Shop All T-Shirts</button></li>
+                  <li><button type="button" data-action="go-orders" class="hover:text-white transition">Your Orders</button></li>
+                  ${state.features.wishlist ? `<li><button type="button" data-action="go-wishlist" class="hover:text-white transition">Saved Wishlist</button></li>` : ''}
+                  ${state.features.sizeGuide ? `<li><button type="button" data-action="open-size-guide" class="hover:text-white transition">T-Shirt Size Guide</button></li>` : ''}
+                  <li><button type="button" data-action="go-contact" class="hover:text-white transition">Contact Us</button></li>
+                </ul>
               </div>
               <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">T-Shirt Collections</h4>
@@ -2511,9 +2956,10 @@
               <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Support & Policies</h4>
                 <ul class="space-y-1.5 text-xs text-slate-400">
-                  <li>Email: ${esc(c.email)}</li>
-                  <li>WhatsApp: +${esc(c.whatsapp)}</li>
-                  <li class="pt-1.5"><button type="button" data-action="open-policy" data-policy="shipping" class="hover:text-white underline underline-offset-2 transition">Shipping & Return Policy</button></li>
+                  <li>Email: <a href="mailto:${esc(c.email)}" class="hover:text-white underline underline-offset-2 break-all">${esc(c.email)}</a></li>
+                  <li>WhatsApp: <a href="https://wa.me/${esc(cleanWhatsApp(c.whatsapp))}" target="_blank" rel="noopener noreferrer" class="hover:text-white underline underline-offset-2">+${esc(cleanWhatsApp(c.whatsapp))}</a></li>
+                  <li class="pt-1.5"><button type="button" data-action="go-contact" class="hover:text-white underline underline-offset-2 transition">Contact Form</button></li>
+                  <li><button type="button" data-action="open-policy" data-policy="shipping" class="hover:text-white underline underline-offset-2 transition">Shipping & Return Policy</button></li>
                   <li><button type="button" data-action="open-policy" data-policy="privacy" class="hover:text-white underline underline-offset-2 transition">Privacy Policy</button></li>
                   <li><button type="button" data-action="open-policy" data-policy="terms" class="hover:text-white underline underline-offset-2 transition">Terms & Conditions</button></li>
                 </ul>
@@ -2525,7 +2971,7 @@
           </footer>
 
           ${state.features.floatingWhatsapp && ui.view !== 'owner' ? `
-            <a href="https://wa.me/${esc(c.whatsapp)}?text=${encodeURIComponent('Hi ' + c.brandName + ', I have a question about your T-shirts.')}"
+            <a href="https://wa.me/${esc(cleanWhatsApp(c.whatsapp))}?text=${encodeURIComponent('Hi ' + c.brandName + ', I have a question about your T-shirts.')}"
               target="_blank" rel="noopener noreferrer"
               class="fixed bottom-20 md:bottom-6 left-4 z-40 w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg flex items-center justify-center transition"
               aria-label="Chat on WhatsApp">
@@ -2534,18 +2980,25 @@
           ` : ''}
 
           <!-- Mobile bottom bar -->
-          <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 grid grid-cols-4 py-2 text-[11px] font-semibold text-slate-600">
+          <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 grid grid-cols-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-[11px] font-semibold text-slate-600 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]">
             <button type="button" data-action="go-home" class="flex flex-col items-center gap-0.5 ${ui.view === 'home' ? 'text-brand-accent' : ''}">
-              <i data-lucide="shirt" class="w-5 h-5"></i> Shop
+              <i data-lucide="shirt" class="w-5 h-5"></i>
+              <span>Shop</span>
             </button>
-            <button type="button" data-action="go-wishlist" class="flex flex-col items-center gap-0.5 ${ui.view === 'wishlist' ? 'text-brand-accent' : ''}">
-              <i data-lucide="heart" class="w-5 h-5"></i> Saved
-            </button>
-            <button type="button" data-action="open-cart" class="flex flex-col items-center gap-0.5">
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i> Cart (${state.cart.reduce((s, i) => s + i.qty, 0)})
+            <button type="button" data-action="open-cart" class="relative flex flex-col items-center gap-0.5 ${ui.cartOpen ? 'text-brand-accent' : ''}">
+              <div class="relative">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                ${state.cart.reduce((s, i) => s + i.qty, 0) > 0 ? `<span class="absolute -top-1.5 -right-2.5 bg-brand-accent text-white text-[9px] font-bold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center">${state.cart.reduce((s, i) => s + i.qty, 0)}</span>` : ''}
+              </div>
+              <span>Cart</span>
             </button>
             <button type="button" data-action="go-orders" class="flex flex-col items-center gap-0.5 ${ui.view === 'orders' ? 'text-brand-accent' : ''}">
-              <i data-lucide="package" class="w-5 h-5"></i> Orders
+              <i data-lucide="package" class="w-5 h-5"></i>
+              <span>Orders</span>
+            </button>
+            <button type="button" data-action="open-auth" class="flex flex-col items-center gap-0.5 ${ui.authModalOpen ? 'text-brand-accent' : ''}">
+              <i data-lucide="user" class="w-5 h-5"></i>
+              <span class="truncate max-w-[72px]">${ui.currentUser ? esc(ui.currentUser.name.split(' ')[0]) : 'Account'}</span>
             </button>
           </nav>
         `;
@@ -2560,6 +3013,7 @@
         else if (ui.view === 'checkout') mainContent = renderCheckout();
         else if (ui.view === 'orders') mainContent = renderOrders();
         else if (ui.view === 'wishlist') mainContent = renderWishlistView();
+        else if (ui.view === 'contact') mainContent = renderContactView();
         else mainContent = renderHome();
 
         app.innerHTML = `
@@ -2581,6 +3035,8 @@
         }
         renderUpiQrIfPresent();
         bindDynamicInputs();
+        syncUrlSlug();
+        updateSeoAndStructuredData();
       }
 
       function renderUpiQrIfPresent() {
@@ -2738,7 +3194,8 @@
 
         if (action === 'go-home') { ui.view = 'home'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
         else if (action === 'go-orders') { ui.view = 'orders'; render(); }
-        else if (action === 'go-wishlist') { ui.view = 'wishlist'; render(); }
+        else if (action === 'go-wishlist') { ui.view = 'wishlist'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
+        else if (action === 'go-contact') { ui.view = 'contact'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
         else if (action === 'go-checkout') { ui.cartOpen = false; ui.view = 'checkout'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
         else if (action === 'open-cart') { ui.cartOpen = true; render(); }
         else if (action === 'close-cart' || action === 'close-cart-backdrop') { ui.cartOpen = false; render(); }
@@ -2774,13 +3231,13 @@
           const p = state.products.find(x => x.id === ui.activeProductId);
           if (p) {
             const txt = `Hi ${state.config.brandName}, I want to order:\n• ${p.title}\n• Size: ${ui.productDetail.size}\n• Color: ${ui.productDetail.color}\n• Qty: ${ui.productDetail.qty}\n• Total: ${formatINR(p.price * ui.productDetail.qty)}`;
-            window.open(`https://wa.me/${state.config.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+            window.open(`https://wa.me/${cleanWhatsApp(state.config.whatsapp)}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
           }
         }
         else if (action === 'share-product') {
           const p = state.products.find(x => x.id === el.getAttribute('data-id'));
           if (p && navigator.clipboard) {
-            navigator.clipboard.writeText(`${p.title} — ${formatINR(p.price)} at ${state.config.brandName} (${state.config.domain})`).catch(() => {});
+            navigator.clipboard.writeText(`${p.title} — ${formatINR(p.price)} at ${state.config.brandName} (${getBaseSiteUrl()}#/product/${slugify(p.title)})`).catch(() => {});
             showToast('Product link copied!', 'success');
           }
         }
@@ -3118,7 +3575,8 @@
             price: Number(fd.get('price') || 499),
             mrp: Number(fd.get('mrp') || 999),
             stock: Number(fd.get('stock') || 10),
-            deliveryDays: 3,
+            deliveryDays: Math.max(1, Number(fd.get('deliveryDays') || 3)),
+            deliveryNote: String(fd.get('deliveryNote') || '').trim(),
             fabric: String(fd.get('fabric') || '100% Cotton').trim(),
             fit: String(fd.get('fit') || 'Regular'),
             sizes: sizes.length ? sizes : ['M', 'L'],
@@ -3144,7 +3602,8 @@
           render();
         }
         else if (form.id === 'ownerCommerceForm') {
-          state.config.freeShippingThreshold = Number(fd.get('freeShippingThreshold') || 999);
+          const rawFt = fd.get('freeShippingThreshold');
+          state.config.freeShippingThreshold = rawFt === '' || rawFt === null ? 0 : Math.max(0, Number(rawFt));
           state.config.shippingCharge = Number(fd.get('shippingCharge') || 0);
           state.config.deliveryEstimateText = String(fd.get('deliveryEstimateText') || '').trim();
           state.config.upiId = String(fd.get('upiId') || '').trim();
@@ -3256,6 +3715,22 @@
             showToast(`Signed in as ${found.name}`, 'success');
             render();
           }
+        }
+        else if (form.id === 'contactForm') {
+          if (isBotSubmission(fd)) return;
+          const wait = checkRateLimit('contact', 30000);
+          if (wait > 0) { showToast(`Please wait ${wait}s before sending another message`, 'error'); return; }
+          const name = String(fd.get('name') || '').trim();
+          const phone = normalizeIndianPhone(fd.get('phone'));
+          const topic = String(fd.get('topic') || 'General Inquiry').trim();
+          const msg = String(fd.get('message') || '').trim();
+          if (name.length < 2) { showToast('Please enter your name', 'error'); return; }
+          if (!/^[6-9]\d{9}$/.test(phone)) { showToast('Enter a valid 10-digit Indian mobile number', 'error'); return; }
+          if (msg.length < 5) { showToast('Please enter your message', 'error'); return; }
+          const fullMsg = `*${state.config.brandName} Contact Inquiry*\nTopic: ${topic}\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+          window.open(`https://wa.me/${cleanWhatsApp(state.config.whatsapp)}?text=${encodeURIComponent(fullMsg)}`, '_blank', 'noopener');
+          form.reset();
+          showToast('Opening WhatsApp with your message...', 'success');
         }
         else if (form.id === 'checkoutForm') {
           if (isBotSubmission(fd)) return;
