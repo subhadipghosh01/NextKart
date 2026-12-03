@@ -1,0 +1,234 @@
+{
+  "publishedAt": 1796324025717,
+  "config": {
+    "brandName": "NextKart",
+    "tagline": "Premium T-Shirts",
+    "logoUrl": "",
+    "logoMode": "both",
+    "domain": "https://nextkart.github.io",
+    "whatsapp": "918617658372",
+    "email": "subhadipghosh861765@gmail.com",
+    "city": "All cities in West Bengal & spreading across India",
+    "defaultPincode": "713301",
+    "upiId": "8617658372@ybl",
+    "upiName": "NextKart Tees",
+    "ownerPinHash": "589bc071cb76ea86c1c2eb9559496160ff1a26728a24e5e480a71d3ae8e652b7",
+    "announcementText": "Free shipping on T-shirt orders above ₹999 • Use code TEE10 for 10% OFF",
+    "maintenanceNotice": "We are restocking new oversized drops — orders placed today ship within 24 hours.",
+    "freeShippingThreshold": 999,
+    "shippingCharge": 79,
+    "deliveryEstimateText": "3–5 business days across India",
+    "returnDays": 7,
+    "returnPolicyText": "Easy 7-day size exchange or return on unworn T-shirts with tags intact.",
+    "shippingPolicyText": "Orders are packed and shipped within 24 hours from West Bengal with tracking updates.",
+    "footerAbout": "Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.",
+    "copyrightText": "© 2026 NextKart Tees. All rights reserved.",
+    "gaMeasurementId": "",
+    "tawkPropertyId": "",
+    "theme": {
+      "primary": "#111827",
+      "secondary": "#1f2937",
+      "accent": "#ea580c",
+      "bg": "#f8fafc",
+      "radius": "12px"
+    }
+  },
+  "features": {
+    "announcementBar": true,
+    "heroCarousel": true,
+    "categoryStrip": true,
+    "searchBar": true,
+    "sizeFitFilters": true,
+    "pincodeChecker": true,
+    "sizeGuide": true,
+    "wishlist": true,
+    "reviews": true,
+    "qa": true,
+    "recentlyViewed": true,
+    "coupons": true,
+    "saveForLater": true,
+    "freeShippingBar": true,
+    "customerAccounts": true,
+    "floatingWhatsapp": true,
+    "directWhatsappOrder": true,
+    "upiPayment": true,
+    "codPayment": true,
+    "maintenanceBanner": false
+  },
+  "categories": [
+    "Oversized",
+    "Graphic Tees",
+    "Solid Basics",
+    "Polo Tees",
+    "Acid Wash"
+  ],
+  "heroSlides": [
+    {
+      "id": "hero-1",
+      "tag": "NEW COLLECTION",
+      "title": "Everyday Cotton T-Shirts",
+      "subtitle": "Comfortable 100% cotton oversized, graphic, solid, and polo tees made for daily wear.",
+      "ctaText": "Browse T-Shirts",
+      "ctaCategory": "All",
+      "bgGradient": "linear-gradient(125deg, #111827 0%, #1e293b 55%, #334155 100%)",
+      "image": ""
+    },
+    {
+      "id": "hero-2",
+      "tag": "FREE SHIPPING ABOVE ₹999",
+      "title": "Fresh Fits, Honest Prices",
+      "subtitle": "Pre-shrunk cotton T-shirts with easy 7-day size exchange and fast shipping across India.",
+      "ctaText": "Shop Oversized",
+      "ctaCategory": "Oversized",
+      "bgGradient": "linear-gradient(125deg, #14261c 0%, #1e3a2b 60%, #2d4f3d 100%)",
+      "image": ""
+    }
+  ],
+  "coupons": [
+    {
+      "id": "c1",
+      "code": "TEE10",
+      "type": "percent",
+      "value": 10,
+      "minOrder": 599,
+      "active": true,
+      "desc": "10% off on orders above ₹599"
+    },
+    {
+      "id": "c2",
+      "code": "FIRST100",
+      "type": "flat",
+      "value": 100,
+      "minOrder": 899,
+      "active": true,
+      "desc": "Flat ₹100 off on orders above ₹899"
+    }
+  ],
+  "sizeChart": [
+    {
+      "size": "XS",
+      "chest": "36\"",
+      "length": "26\"",
+      "shoulder": "16.5\""
+    },
+    {
+      "size": "S",
+      "chest": "38\"",
+      "length": "27\"",
+      "shoulder": "17.5\""
+    },
+    {
+      "size": "M",
+      "chest": "40\"",
+      "length": "28\"",
+      "shoulder": "18.5\""
+    },
+    {
+      "size": "L",
+      "chest": "42\"",
+      "length": "29\"",
+      "shoulder": "19.5\""
+    },
+    {
+      "size": "XL",
+      "chest": "44\"",
+      "length": "30\"",
+      "shoulder": "20.5\""
+    },
+    {
+      "size": "XXL",
+      "chest": "46\"",
+      "length": "31\"",
+      "shoulder": "21.5\""
+    }
+  ],
+  "faqs": [
+    {
+      "id": "f1",
+      "q": "Are your T-shirts pre-shrunk?",
+      "a": "Yes, all our 180–240 GSM cotton T-shirts are bio-washed and pre-shrunk to maintain their fit after washing."
+    },
+    {
+      "id": "f2",
+      "q": "How do I pick between Regular and Oversized fit?",
+      "a": "Order your usual size for the intended relaxed drop-shoulder drape on Oversized tees, or size down one for a closer fit."
+    },
+    {
+      "id": "f3",
+      "q": "Can I exchange a T-shirt if the size does not fit?",
+      "a": "Absolutely. You can request a free size exchange within 7 days of delivery as long as tags are intact."
+    }
+  ],
+  "products": [
+    {
+      "id": "tee-oversized-jet-black",
+      "title": "Jet Black 240 GSM Oversized Cotton Tee",
+      "brand": "NextKart",
+      "category": "Oversized",
+      "price": 699,
+      "mrp": 1199,
+      "stock": 25,
+      "deliveryDays": 3,
+      "fabric": "240 GSM 100% Bio-Washed Combed Cotton",
+      "fit": "Oversized",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Jet Black",
+        "Charcoal",
+        "Off White"
+      ],
+      "badge": "Bestseller",
+      "description": "Heavyweight drop-shoulder oversized T-shirt crafted from breathable 240 GSM bio-washed cotton. Pre-shrunk for a clean streetwear drape.",
+      "highlights": [
+        "240 GSM heavyweight 100% combed cotton",
+        "Bio-washed & pre-shrunk fabric",
+        "Thick ribbed crew neck that holds shape",
+        "Easy 7-day size exchange"
+      ],
+      "images": [],
+      "reviews": [],
+      "qa": []
+    },
+    {
+      "id": "tee-solid-essential-white",
+      "title": "Everyday 180 GSM Solid Essential Tee",
+      "brand": "NextKart",
+      "category": "Solid Basics",
+      "price": 499,
+      "mrp": 899,
+      "stock": 30,
+      "deliveryDays": 3,
+      "fabric": "180 GSM 100% Super Combed Cotton",
+      "fit": "Regular",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Pure White",
+        "Navy Blue",
+        "Olive Green"
+      ],
+      "badge": "New Drop",
+      "description": "Soft, lightweight daily-wear cotton T-shirt tailored for Indian summers with a clean regular fit.",
+      "highlights": [
+        "180 GSM breathable summer-ready cotton",
+        "Color-lock dye resists fading",
+        "Double-stitched hems for durability",
+        "Cash on Delivery & UPI supported"
+      ],
+      "images": [],
+      "reviews": [],
+      "qa": []
+    }
+  ]
+}
