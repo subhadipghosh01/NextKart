@@ -116,6 +116,42 @@
         return 'fnv_' + (h >>> 0).toString(16).padStart(8, '0');
       }
       
+      const RATE_LIMIT_KEY = 'nextkart_rate_limits_v1';
+
+      function checkRateLimit(bucket, cooldownMs) {
+        try {
+          const map = JSON.parse(localStorage.getItem(RATE_LIMIT_KEY) || '{}');
+          const last = Number(map[bucket] || 0);
+          const diff = Date.now() - last;
+          if (diff < cooldownMs) {
+            return Math.ceil((cooldownMs - diff) / 1000);
+          }
+          map[bucket] = Date.now();
+          localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(map));
+          return 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      function isBotSubmission(fd) {
+        const hp = String(fd.get('company_website') || '').trim();
+        return hp.length > 0;
+      }
+
+      function hasSpamLinks(text) {
+        return /(https?:\/\/|www\.|bit\.ly|tinyurl|t\.me\/|wa\.me\/)/i.test(String(text || ''));
+      }
+
+      function normalizeIndianPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        return digits;
+      }
+
+      const HONEYPOT_FIELD = '<div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>';
+
       const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
       const ALL_FITS = ['Oversized', 'Relaxed', 'Regular', 'Slim'];
 
@@ -1160,6 +1196,7 @@
                     `).join('') : '<p class="text-xs text-slate-500">No reviews yet. Be the first to review this T-shirt!</p>'}
                   </div>
                   <form id="addReviewForm" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                    ${HONEYPOT_FIELD}
                     <div class="text-xs font-bold text-slate-800">Write a Review</div>
                     <div class="grid grid-cols-2 gap-2">
                       <input name="user" required placeholder="Your name" value="${esc(ui.currentUser ? ui.currentUser.name : '')}" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs" />
@@ -1189,6 +1226,7 @@
                     `).join('') : '<p class="text-xs text-slate-500">Have a question about sizing or wash care? Ask below.</p>'}
                   </div>
                   <form id="addQaForm" class="space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+                    ${HONEYPOT_FIELD}
                     <div class="text-xs font-bold text-slate-800">Ask a Question</div>
                     <input name="q" required placeholder="e.g., Is this T-shirt suitable for summer?" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs" />
                     <button type="submit" class="bg-brand-primary text-white text-xs font-bold px-4 py-2 rounded-lg">Post Question</button>
@@ -1240,6 +1278,7 @@
             <h1 class="text-2xl font-extrabold text-slate-900 mb-6">Checkout</h1>
 
             <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              ${HONEYPOT_FIELD}
               <div class="lg:col-span-7 space-y-6">
                 <div class="bg-white card-radius border border-slate-200 p-6">
                   <h2 class="text-base font-extrabold text-slate-900 mb-4">1. Delivery Details</h2>
@@ -3020,15 +3059,22 @@
           render();
         }
         else if (form.id === 'addReviewForm') {
+          if (isBotSubmission(fd)) return;
+          const wait = checkRateLimit('review', 30000);
+          if (wait > 0) { showToast(`Please wait ${wait}s before posting another review`, 'error'); return; }
+          const user = String(fd.get('user') || 'Shopper').trim().slice(0, 60);
+          const text = String(fd.get('text') || '').trim().slice(0, 500);
+          if (text.length < 4) { showToast('Please write a slightly longer review', 'error'); return; }
+          if (hasSpamLinks(text) || hasSpamLinks(user)) { showToast('Links are not allowed in reviews', 'error'); return; }
           const p = state.products.find(x => x.id === ui.activeProductId);
           if (p) {
             p.reviews = p.reviews || [];
             p.reviews.unshift({
               id: 'r-' + Date.now(),
-              user: String(fd.get('user') || 'Shopper').trim(),
-              rating: Number(fd.get('rating') || 5),
+              user,
+              rating: Math.max(1, Math.min(5, Number(fd.get('rating') || 5))),
               date: new Date().toISOString().slice(0, 10),
-              text: String(fd.get('text') || '').trim(),
+              text,
               helpful: 0
             });
             saveState();
@@ -3037,13 +3083,19 @@
           }
         }
         else if (form.id === 'addQaForm') {
+          if (isBotSubmission(fd)) return;
+          const wait = checkRateLimit('qa', 30000);
+          if (wait > 0) { showToast(`Please wait ${wait}s before asking another question`, 'error'); return; }
+          const qText = String(fd.get('q') || '').trim().slice(0, 300);
+          if (qText.length < 5) { showToast('Please enter a valid question', 'error'); return; }
+          if (hasSpamLinks(qText)) { showToast('Links are not allowed in questions', 'error'); return; }
           const p = state.products.find(x => x.id === ui.activeProductId);
           if (p) {
             p.qa = p.qa || [];
             p.qa.unshift({
               id: 'q-' + Date.now(),
               user: ui.currentUser ? ui.currentUser.name : 'Customer',
-              q: String(fd.get('q') || '').trim(),
+              q: qText,
               a: 'Thanks for asking! Our T-shirt studio team will reply shortly.'
             });
             saveState();
@@ -3075,10 +3127,37 @@
           }
         }
         else if (form.id === 'checkoutForm') {
+          if (isBotSubmission(fd)) return;
+          const custName = String(fd.get('name') || '').trim();
+          const custPhone = normalizeIndianPhone(fd.get('phone'));
+          const custAddress = String(fd.get('address') || '').trim();
+          const custCity = String(fd.get('city') || '').trim();
+          const custPincode = String(fd.get('pincode') || '').trim();
+          if (custName.length < 2) {
+            showToast('Please enter your full name', 'error');
+            return;
+          }
+          if (!/^[6-9]\d{9}$/.test(custPhone)) {
+            showToast('Enter a valid 10-digit Indian mobile number', 'error');
+            return;
+          }
+          if (custAddress.length < 8) {
+            showToast('Please enter a complete shipping address', 'error');
+            return;
+          }
+          if (!/^[1-9]\d{5}$/.test(custPincode)) {
+            showToast('Enter a valid 6-digit Indian pincode', 'error');
+            return;
+          }
           const paymentMethod = String(fd.get('paymentMethod') || ui.checkout.paymentMethod);
           const utr = String(fd.get('utr') || '').trim();
-          if (paymentMethod === 'upi' && utr.length < 6) {
-            showToast('Please enter your UPI UTR / reference number', 'error');
+          if (paymentMethod === 'upi' && !/^[A-Za-z0-9]{10,22}$/.test(utr)) {
+            showToast('Enter a valid 12-digit UPI UTR / reference number', 'error');
+            return;
+          }
+          const orderWait = checkRateLimit('checkout', 20000);
+          if (orderWait > 0) {
+            showToast(`Please wait ${orderWait}s before placing another order`, 'error');
             return;
           }
           state.cart = state.cart.filter(c => {
@@ -3112,12 +3191,12 @@
             total: totals.total,
             items: orderItems,
             customer: {
-              name: String(fd.get('name') || '').trim(),
-              phone: String(fd.get('phone') || '').trim(),
+              name: custName,
+              phone: custPhone,
               email: String(fd.get('email') || '').trim(),
-              address: String(fd.get('address') || '').trim(),
-              city: String(fd.get('city') || '').trim(),
-              pincode: String(fd.get('pincode') || '').trim()
+              address: custAddress,
+              city: custCity,
+              pincode: custPincode
             }
           };
           state.orders.unshift(order);
