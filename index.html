@@ -97,7 +97,6 @@
       'use strict';
 
       const STORAGE_KEY = 'nextkart_tshirt_store_v2';
-      const WEB3FORMS_KEY = 'c6b51bd4-e9ec-4089-b6e5-231a6d488583';
       
       const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
       const ALL_FITS = ['Oversized', 'Relaxed', 'Regular', 'Slim'];
@@ -1275,7 +1274,10 @@
                         <span class="text-xs text-slate-400 ml-2">${esc(o.date)}</span>
                       </div>
                       <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800">${esc(o.status)}</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${o.status === 'Cancelled' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-800'}">${esc(o.status)}</span>
+                        ${(o.status !== 'Cancelled' && o.status !== 'Shipped' && o.status !== 'Delivered' && o.createdAt && (Date.now() - o.createdAt) < 24 * 60 * 60 * 1000) ? `
+                          <button type="button" data-action="cancel-order" data-id="${esc(o.id)}" class="text-xs font-bold text-rose-600 hover:underline">Cancel</button>
+                        ` : ''}
                         <button type="button" data-action="open-invoice" data-id="${esc(o.id)}" class="text-xs font-bold text-brand-accent hover:underline">Invoice</button>
                       </div>
                     </div>
@@ -2563,6 +2565,28 @@
           showToast(`Coupon ${found.code} applied!`, 'success');
           render();
         }
+        else if (action === 'cancel-order') {
+          const orderId = el.getAttribute('data-id');
+          const o = state.orders.find(x => x.id === orderId);
+          if (!o) return;
+          if (!o.createdAt || (Date.now() - o.createdAt) >= 24 * 60 * 60 * 1000) {
+            showToast('Cancellation window (24 hours) has expired', 'error');
+            render();
+            return;
+          }
+          openConfirm('Cancel Order?', `Cancel order ${o.id} (₹${o.total})? You can only cancel within 24 hours of placing it.`, 'Yes, Cancel Order', () => {
+            o.status = 'Cancelled';
+            o.items.forEach(it => {
+              const p = state.products.find(x => x.id === it.productId);
+              if (p) p.stock += it.qty;
+            });
+            saveState();
+            showToast(`Order ${o.id} cancelled`);
+            const waNum = String(state.config.whatsapp || '').replace(/\D/g, '');
+            const cancelMsg = `Hi ${state.config.brandName}, I would like to CANCEL my order:\n• Order ID: ${o.id}\n• Name: ${o.customer.name}\n• Phone: ${o.customer.phone}\n• Amount: ₹${o.total}`;
+            window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(cancelMsg)}`, '_blank', 'noopener');
+          }, true);
+        }
         else if (action === 'open-invoice') { ui.invoiceOrderId = el.getAttribute('data-id'); render(); }
         else if (action === 'close-invoice') { ui.invoiceOrderId = null; render(); }
         else if (action === 'print-invoice') { window.print(); }
@@ -2926,6 +2950,7 @@
           while (state.orders.some(o => o.id === orderId));
           const order = {
             id: orderId,
+            createdAt: Date.now(),
             date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
             status: paymentMethod === 'upi' ? 'Pending Verification' : 'Confirmed',
             paymentMethod,
@@ -2945,34 +2970,30 @@
           state.cart = [];
           ui.appliedCouponCode = '';
           saveState();
-          // Send real order notification to owner email via Web3Forms
-          const itemsSummary = order.items
-            .map(i => `${i.title} (Size: ${i.size}, Color: ${i.color}) x${i.qty} = ₹${i.price * i.qty}`)
+          // Automatically open pre-filled WhatsApp order message
+          const itemsList = order.items
+            .map(i => `• ${i.title} (${i.size}, ${i.color}) × ${i.qty} = ₹${i.price * i.qty}`)
             .join('\n');
 
-          const orderFormData = new FormData();
-          orderFormData.append('access_key', '1e56d705-e5d2-4b38-bdea-db26e6723554');
-          orderFormData.append('subject', `New NextKart Order ${order.id} — ₹${order.total}`);
-          orderFormData.append('from_name', state.config.brandName);
-          orderFormData.append('Order ID', order.id);
-          orderFormData.append('Customer Name', order.customer.name);
-          orderFormData.append('Phone', order.customer.phone);
-          orderFormData.append('Email', order.customer.email || 'Not provided');
-          orderFormData.append('Address', `${order.customer.address}, ${order.customer.city} - ${order.customer.pincode}`);
-          orderFormData.append('Payment Method', order.paymentMethod.toUpperCase());
-          orderFormData.append('UPI UTR', order.utr || 'N/A (COD)');
-          orderFormData.append('Total Amount', `₹${order.total}`);
-          orderFormData.append('Items Ordered', itemsSummary);
-          
-          fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            body: orderFormData
-          })
-            .then(res => res.json())
-            .then(data => {
-              if (!data.success) showToast('Order saved, but email alert failed: ' + data.message, 'error');
-            })
-            .catch(() => {});
+          const waMsg = [
+            `*New Order — ${state.config.brandName}*`,
+            `Order ID: ${order.id}`,
+            ``,
+            `*Items:*`,
+            itemsList,
+            ``,
+            `*Total:* ₹${order.total}`,
+            `*Payment:* ${order.paymentMethod === 'upi' ? `UPI (UTR: ${order.utr})` : 'Cash on Delivery (COD)'}`,
+            ``,
+            `*Customer Details:*`,
+            `Name: ${order.customer.name}`,
+            `Phone: ${order.customer.phone}`,
+            `Address: ${order.customer.address}, ${order.customer.city} - ${order.customer.pincode}`
+          ].join('\n');
+
+          const waNum = String(state.config.whatsapp || '').replace(/\D/g, '');
+          const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+          window.open(waUrl, '_blank', 'noopener');
           ui.view = 'orders';
           showToast(`Order ${order.id} placed successfully!`, 'success');
           render();
