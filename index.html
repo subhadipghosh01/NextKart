@@ -2946,30 +2946,33 @@
           ui.appliedCouponCode = '';
           saveState();
           // Send real order notification to owner email via Web3Forms
-          if (WEB3FORMS_KEY && WEB3FORMS_KEY !== 'c6b51bd4-e9ec-4089-b6e5-231a6d488583') {
-            const itemsSummary = order.items
-              .map(i => `${i.title} (Size: ${i.size}, Color: ${i.color}) x${i.qty} = ₹${i.price * i.qty}`)
-              .join('\n');
+          const itemsSummary = order.items
+            .map(i => `${i.title} (Size: ${i.size}, Color: ${i.color}) x${i.qty} = ₹${i.price * i.qty}`)
+            .join('\n');
 
-            fetch('https://api.web3forms.com/submit', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({
-                access_key: WEB3FORMS_KEY,
-                subject: `New NextKart Order ${order.id} — ₹${order.total}`,
-                from_name: state.config.brandName,
-                order_id: order.id,
-                customer_name: order.customer.name,
-                customer_phone: order.customer.phone,
-                customer_email: order.customer.email || 'Not provided',
-                shipping_address: `${order.customer.address}, ${order.customer.city} - ${order.customer.pincode}`,
-                payment_method: order.paymentMethod.toUpperCase(),
-                upi_utr: order.utr || 'N/A (COD)',
-                total_amount: `₹${order.total}`,
-                items_ordered: itemsSummary
-              })
-            }).catch(() => {});
-          }
+          const orderFormData = new FormData();
+          orderFormData.append('access_key', 'c6b51bd4-e9ec-4089-b6e5-231a6d488583');
+          orderFormData.append('subject', `New NextKart Order ${order.id} — ₹${order.total}`);
+          orderFormData.append('from_name', state.config.brandName);
+          orderFormData.append('Order ID', order.id);
+          orderFormData.append('Customer Name', order.customer.name);
+          orderFormData.append('Phone', order.customer.phone);
+          orderFormData.append('Email', order.customer.email || 'Not provided');
+          orderFormData.append('Address', `${order.customer.address}, ${order.customer.city} - ${order.customer.pincode}`);
+          orderFormData.append('Payment Method', order.paymentMethod.toUpperCase());
+          orderFormData.append('UPI UTR', order.utr || 'N/A (COD)');
+          orderFormData.append('Total Amount', `₹${order.total}`);
+          orderFormData.append('Items Ordered', itemsSummary);
+          
+          fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: orderFormData
+          })
+            .then(res => res.json())
+            .then(data => {
+              if (!data.success) showToast('Order saved, but email alert failed: ' + data.message, 'error');
+            })
+            .catch(() => {});
           ui.view = 'orders';
           showToast(`Order ${order.id} placed successfully!`, 'success');
           render();
@@ -2996,7 +2999,3 @@
   </script>
 </body>
 </html>
-
-
-const
-else if (form.id === 'checkoutForm')
