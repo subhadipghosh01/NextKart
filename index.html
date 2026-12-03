@@ -97,6 +97,24 @@
       'use strict';
 
       const STORAGE_KEY = 'nextkart_tshirt_store_v2';
+      const AUTH_SALT = 'nk_v2_salt_';
+      const DEFAULT_PIN_HASH = '589bc071cb76ea86c1c2eb9559496160ff1a26728a24e5e480a71d3ae8e652b7';
+
+      async function hashSecret(value) {
+        const text = AUTH_SALT + String(value || '');
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(text);
+          const buf = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback for non-HTTPS local file testing
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fnv_' + (h >>> 0).toString(16).padStart(8, '0');
+      }
       
       const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
       const ALL_FITS = ['Oversized', 'Relaxed', 'Regular', 'Slim'];
@@ -137,7 +155,7 @@
             defaultPincode: '713301',
             upiId: '8617658372@ybl',
             upiName: 'NextKart Tees',
-            ownerPin: '6988',
+            ownerPinHash: DEFAULT_PIN_HASH,
             announcementText: 'Free shipping on T-shirt orders above ₹999 • Use code TEE10 for 10% OFF',
             maintenanceNotice: 'We are restocking new oversized drops — orders placed today ship within 24 hours.',
             freeShippingThreshold: 999,
@@ -171,7 +189,7 @@
             coupons: true,
             saveForLater: true,
             freeShippingBar: true,
-            customerAccounts: true,
+            customerAccounts: false,
             floatingWhatsapp: true,
             directWhatsappOrder: true,
             upiPayment: true,
@@ -262,6 +280,13 @@
       }
 
       let state = loadState();
+      // Remove any legacy plain-text PIN or passwords from older localStorage snapshots
+      if (state.config && 'ownerPin' in state.config) {
+        delete state.config.ownerPin;
+      }
+      if (Array.isArray(state.users)) {
+        state.users.forEach(u => { if ('password' in u) delete u.password; });
+      }
 
       function saveState() {
         try {
@@ -315,7 +340,9 @@
           utr: ''
         },
         secretTapCount: 0,
-        secretTapTimer: null
+        secretTapTimer: null,
+        pinFailedAttempts: 0,
+        pinLockedUntil: 0
       };
 
       function applyTheme() {
@@ -1462,8 +1489,8 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Secret Owner PIN</label>
-                  <input name="ownerPin" value="${esc(c.ownerPin)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Change Secret Owner PIN (leave blank to keep current)</label>
+                  <input name="newOwnerPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Enter new PIN (min 4 digits)" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp Number (with country code)</label>
@@ -2711,21 +2738,38 @@
         }
       });
 
-      document.addEventListener('submit', (e) => {
+      document.addEventListener('submit', async (e) => {
         const form = e.target;
         e.preventDefault();
         const fd = new FormData(form);
 
         if (form.id === 'ownerPinForm') {
+          const now = Date.now();
+          if (ui.pinLockedUntil > now) {
+            const secs = Math.ceil((ui.pinLockedUntil - now) / 1000);
+            showToast(`Too many attempts. Try again in ${secs}s`, 'error');
+            return;
+          }
           const pin = String(fd.get('pin') || '').trim();
-          if (pin === String(state.config.ownerPin)) {
+          const enteredHash = await hashSecret(pin);
+          const storedHash = state.config.ownerPinHash || DEFAULT_PIN_HASH;
+          if (enteredHash === storedHash) {
+            ui.pinFailedAttempts = 0;
+            ui.pinLockedUntil = 0;
             ui.ownerUnlocked = true;
             ui.ownerPinModalOpen = false;
             ui.view = 'owner';
             showToast('Welcome to Owner Portal!', 'success');
             render();
           } else {
-            showToast('Incorrect Owner PIN', 'error');
+            ui.pinFailedAttempts += 1;
+            if (ui.pinFailedAttempts >= 5) {
+              ui.pinLockedUntil = Date.now() + 30000;
+              ui.pinFailedAttempts = 0;
+              showToast('5 wrong attempts. Locked for 30 seconds.', 'error');
+            } else {
+              showToast(`Incorrect Owner PIN (${5 - ui.pinFailedAttempts} tries left)`, 'error');
+            }
           }
         }
         else if (form.id === 'ownerBrandForm') {
@@ -2733,7 +2777,14 @@
           state.config.tagline = String(fd.get('tagline') || '').trim();
           state.config.logoUrl = String(fd.get('logoUrl') || '').trim();
           state.config.logoMode = String(fd.get('logoMode') || 'both');
-          state.config.ownerPin = String(fd.get('ownerPin') || '6988').trim();
+          const newPin = String(fd.get('newOwnerPin') || '').trim();
+          if (newPin) {
+            if (newPin.length < 4) {
+              showToast('New PIN must be at least 4 characters', 'error');
+              return;
+            }
+            state.config.ownerPinHash = await hashSecret(newPin);
+          }
           state.config.whatsapp = String(fd.get('whatsapp') || '').trim();
           state.config.email = String(fd.get('email') || '').trim();
           state.config.domain = String(fd.get('domain') || '').trim();
@@ -2903,8 +2954,11 @@
         else if (form.id === 'authForm') {
           const email = String(fd.get('email') || '').trim().toLowerCase();
           const pass = String(fd.get('password') || '');
+          const passHash = await hashSecret(email + ':' + pass);
           if (ui.authTab === 'signup') {
-            const user = { id: 'u-' + Date.now(), name: String(fd.get('name') || '').trim(), email, phone: String(fd.get('phone') || '').trim(), password: pass };
+            if (pass.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+            if (state.users.some(u => u.email === email)) { showToast('An account with this email already exists', 'error'); return; }
+            const user = { id: 'u-' + Date.now(), name: String(fd.get('name') || '').trim(), email, phone: String(fd.get('phone') || '').trim(), passwordHash: passHash };
             state.users.push(user);
             ui.currentUser = user;
             saveState();
@@ -2912,8 +2966,8 @@
             showToast(`Welcome, ${user.name}!`, 'success');
             render();
           } else {
-            const found = state.users.find(u => u.email === email && u.password === pass);
-            if (!found) { showToast('Account not found — try creating one', 'error'); return; }
+            const found = state.users.find(u => u.email === email && u.passwordHash === passHash);
+            if (!found) { showToast('Invalid email or password', 'error'); return; }
             ui.currentUser = found;
             ui.authModalOpen = false;
             showToast(`Signed in as ${found.name}`, 'success');
