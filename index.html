@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>NextKart — Premium Cotton T-Shirts | Free Shipping Across India</title>
+  <meta id="metaDescription" name="description" content="Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at NextKart. Free shipping across India, easy 7-day size exchange, UPI & COD available." />
+  <link id="canonicalLink" rel="canonical" href="https://subhadipghosh01.github.io/NextKart/" />
+  <meta id="ogTitle" property="og:title" content="NextKart — Premium Cotton T-Shirts" />
+  <meta id="ogDescription" property="og:description" content="Everyday 180–240 GSM bio-washed cotton T-shirts with free shipping, UPI & COD across India." />
+  <meta id="ogUrl" property="og:url" content="https://subhadipghosh01.github.io/NextKart/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script id="structuredData" type="application/ld+json">{}</script>
+  <style>
+    :root {
+      --brand-primary: #111827;
+      --brand-secondary: #1f2937;
+      --brand-accent: #ea580c;
+      --brand-accent-hover: #c2410c;
+      --brand-bg: #f8fafc;
+      --brand-surface: #ffffff;
+      --brand-radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--brand-bg);
+      color: #0f172a;
+      margin: 0;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    #app, main {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    img, svg, video {
+      max-width: 100%;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .bg-brand-primary { background-color: var(--brand-primary); }
+    .bg-brand-secondary { background-color: var(--brand-secondary); }
+    .bg-brand-accent { background-color: var(--brand-accent); }
+    .bg-brand-accent:hover { background-color: var(--brand-accent-hover); }
+    .text-brand-accent { color: var(--brand-accent); }
+    .border-brand-accent { border-color: var(--brand-accent); }
+    .ring-brand-accent:focus { --tw-ring-color: var(--brand-accent); }
+    .card-radius { border-radius: var(--brand-radius); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toast-enter { animation: toastIn 0.24s ease-out forwards; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Custom toggle switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      transition: background-color 0.2s;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
+      transform: translateX(3px);
+    }
+    .toggle-switch[data-on="true"] {
+      background-color: var(--brand-accent);
+    }
+    .toggle-switch[data-on="true"] .toggle-switch-knob {
+      transform: translateX(23px);
+    }
+    .toggle-switch[data-on="false"] {
+      background-color: #cbd5e1;
+    }
+    button, a {
+      touch-action: manipulation;
+    }
+    .overflow-x-auto, .overflow-y-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
+      #invoicePrintArea { position: fixed; inset: 0; background: #fff; padding: 24px; }
+    }
+  </style>
+</head>
+<body class="min-h-screen min-h-[100dvh] flex flex-col">
+  <div id="app" class="flex-1 flex flex-col"></div>
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Public backend API endpoint (contains NO secrets, NO admin PIN, NO database keys)
+      const API_URL = 'https://vjscwjkxmnzozlgiesbd.supabase.co/functions/v1/nextkart-api';
+      const SESSION_KEY = 'nextkart_session_token_v3';
+      const ADMIN_SESSION_KEY = 'nextkart_admin_token_v3';
+      const GUEST_CART_KEY = 'nextkart_guest_cart_v3';
+
+      window.addEventListener('error', function (ev) {
+        const app = document.getElementById('app');
+        if (app && !app.innerHTML.trim()) {
+          app.innerHTML = '<div style="padding:24px;font-family:sans-serif;max-width:480px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="margin:0 0 8px;color:#dc2626;font-size:18px;">Store Load Error</h2><p style="font-size:13px;color:#475569;margin:0 0 12px;">' + String(ev.message || 'Unknown error') + '</p><button onclick="location.reload();" style="background:#111827;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">Reload Store</button></div>';
+        }
+      });
+
+      const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const ALL_FITS = ['Oversized', 'Relaxed', 'Regular', 'Slim'];
+      const ORDER_STAGES = ['Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+      const THEME_PRESETS = [
+        { name: 'Streetwear Ink', primary: '#111827', secondary: '#1f2937', accent: '#ea580c', bg: '#f8fafc' },
+        { name: 'Classic Mono', primary: '#09090b', secondary: '#27272a', accent: '#18181b', bg: '#fafafa' },
+        { name: 'Forest Olive', primary: '#14261c', secondary: '#1e3a2b', accent: '#65a30d', bg: '#f7f9f7' },
+        { name: 'Midnight Navy', primary: '#0f172a', secondary: '#1e293b', accent: '#2563eb', bg: '#f8fafc' },
+        { name: 'Royal Burgundy', primary: '#2d0f18', secondary: '#451624', accent: '#be123c', bg: '#fdf8f8' }
+      ];
+
+      function createDefaultStore() {
+        return {
+          config: {
+            brandName: 'NextKart',
+            tagline: 'Premium T-Shirts',
+            logoUrl: '',
+            logoMode: 'both',
+            domain: 'https://subhadipghosh01.github.io/NextKart/',
+            whatsapp: '918617658372',
+            email: 'subhadipghosh861765@gmail.com',
+            city: 'All cities in West Bengal & spreading across India',
+            defaultPincode: '713301',
+            upiId: '8617658372@ybl',
+            upiName: 'NextKart Tees',
+            announcementText: 'FREE shipping on every T-shirt order across India • Use code TEE10 for 10% OFF',
+            maintenanceNotice: 'We are restocking new oversized drops — orders placed today ship within 24 hours.',
+            freeShippingThreshold: 0,
+            shippingCharge: 0,
+            deliveryEstimateText: '3–5 business days across India',
+            returnDays: 7,
+            returnPolicyText: 'Easy 7-day size exchange or return on unworn T-shirts with tags intact.',
+            shippingPolicyText: 'Orders are packed and shipped within 24 hours from West Bengal with tracking updates.',
+            footerAbout: 'Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.',
+            copyrightText: '© 2026 NextKart Tees. All rights reserved.',
+            theme: { primary: '#111827', secondary: '#1f2937', accent: '#ea580c', bg: '#f8fafc', radius: '12px' }
+          },
+          features: {
+            announcementBar: true, heroCarousel: true, categoryStrip: true, searchBar: true,
+            sizeFitFilters: true, pincodeChecker: true, sizeGuide: true, wishlist: true,
+            reviews: true, qa: true, recentlyViewed: true, coupons: true, saveForLater: true,
+            freeShippingBar: true, customerAccounts: true, floatingWhatsapp: true,
+            upiPayment: true, codPayment: true, maintenanceBanner: false
+          },
+          categories: ['Oversized', 'Graphic Tees', 'Solid Basics', 'Polo Tees', 'Acid Wash'],
+          heroSlides: [
+            {
+              id: 'hero-1',
+              tag: 'NEW COLLECTION',
+              title: 'Everyday Cotton T-Shirts',
+              subtitle: 'Comfortable 100% cotton oversized, graphic, solid, and polo tees made for daily wear.',
+              ctaText: 'Browse T-Shirts',
+              ctaCategory: 'All',
+              bgGradient: 'linear-gradient(125deg, #111827 0%, #1e293b 55%, #334155 100%)',
+              image: ''
+            }
+          ],
+          coupons: [
+            { id: 'c1', code: 'TEE10', type: 'percent', value: 10, minOrder: 599, active: true, desc: '10% off on orders above ₹599' }
+          ],
+          sizeChart: [
+            { size: 'XS', chest: '36"', length: '26"', shoulder: '16.5"' },
+            { size: 'S', chest: '38"', length: '27"', shoulder: '17.5"' },
+            { size: 'M', chest: '40"', length: '28"', shoulder: '18.5"' },
+            { size: 'L', chest: '42"', length: '29"', shoulder: '19.5"' },
+            { size: 'XL', chest: '44"', length: '30"', shoulder: '20.5"' },
+            { size: 'XXL', chest: '46"', length: '31"', shoulder: '21.5"' }
+          ],
+          faqs: [
+            { id: 'f1', q: 'Are your T-shirts pre-shrunk?', a: 'Yes, all our 180–240 GSM cotton T-shirts are bio-washed and pre-shrunk.' },
+            { id: 'f2', q: 'Can I exchange a T-shirt if the size does not fit?', a: 'Yes, free size exchange within 7 days of delivery with tags intact.' }
+          ],
+          products: []
+        };
+      }
+
+      const state = {
+        ...createDefaultStore(),
+        orders: [],
+        adminOrders: [],
+        cart: [],
+        savedForLater: [],
+        wishlist: [],
+        recentlyViewed: []
+      };
+
+      const ui = {
+        view: 'home',
+        loading: true,
+        backendError: '',
+        busy: false,
+        activeProductId: null,
+        selectedCategory: 'All',
+        selectedSizeFilter: 'All',
+        selectedFitFilter: 'All',
+        searchQuery: '',
+        sortBy: 'featured',
+        heroIndex: 0,
+        cartOpen: false,
+        sizeGuideOpen: false,
+        sizeUnit: 'in',
+        authModalOpen: false,
+        authTab: 'login',
+        postAuthRedirect: null,
+        currentUser: null,
+        sessionToken: localStorage.getItem(SESSION_KEY) || '',
+        adminToken: sessionStorage.getItem(ADMIN_SESSION_KEY) || '',
+        ownerPinModalOpen: false,
+        ownerUnlocked: !!sessionStorage.getItem(ADMIN_SESSION_KEY),
+        ownerTab: 'overview',
+        editingProductId: null,
+        editingProductImages: [],
+        editingHeroId: null,
+        lightboxImg: null,
+        invoiceOrderId: null,
+        activePolicyModal: null,
+        confirmModal: null,
+        appliedCouponCode: '',
+        pincodeInput: '713301',
+        pincodeChecked: false,
+        productDetail: { imgIndex: 0, size: '', color: '', qty: 1 },
+        checkout: { name: '', phone: '', email: '', address: '', city: '', pincode: '713301', paymentMethod: 'upi', utr: '' },
+        secretTapCount: 0,
+        secretTapTimer: null
+      };
+
+      try {
+        const gc = JSON.parse(localStorage.getItem(GUEST_CART_KEY) || '[]');
+        if (Array.isArray(gc) && !ui.sessionToken) state.cart = gc;
+      } catch {}
+
+      async function apiCall(action, payload = {}) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (ui.sessionToken) headers['X-Session-Token'] = ui.sessionToken;
+        if (ui.adminToken) headers['X-Admin-Token'] = ui.adminToken;
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ action, ...payload })
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: `Server error (${res.status})` }));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+        return data;
+      }
+
+      function applyStoreData(store) {
+        if (!store || typeof store !== 'object') return;
+        const def = createDefaultStore();
+        state.config = { ...def.config, ...(store.config || {}), theme: { ...def.config.theme, ...((store.config && store.config.theme) || {}) } };
+        state.features = { ...def.features, ...(store.features || {}) };
+        state.categories = Array.isArray(store.categories) && store.categories.length ? store.categories : def.categories;
+        state.heroSlides = Array.isArray(store.heroSlides) && store.heroSlides.length ? store.heroSlides : def.heroSlides;
+        state.coupons = Array.isArray(store.coupons) ? store.coupons : def.coupons;
+        state.sizeChart = Array.isArray(store.sizeChart) && store.sizeChart.length ? store.sizeChart : def.sizeChart;
+        state.faqs = Array.isArray(store.faqs) ? store.faqs : def.faqs;
+        state.products = Array.isArray(store.products) ? store.products : [];
+      }
+
+      function applyUserPayload(user, orders) {
+        ui.currentUser = { email: user.email, name: user.name, phone: user.phone || '' };
+        state.cart = Array.isArray(user.cart) ? user.cart : [];
+        state.savedForLater = Array.isArray(user.savedForLater) ? user.savedForLater : [];
+        state.wishlist = Array.isArray(user.wishlist) ? user.wishlist : [];
+        state.orders = Array.isArray(orders) ? orders : [];
+        if (user.addressBook && typeof user.addressBook === 'object') {
+          ui.checkout = {
+            ...ui.checkout,
+            name: user.addressBook.name || user.name || '',
+            phone: user.addressBook.phone || user.phone || '',
+            email: user.addressBook.email || user.email || '',
+            address: user.addressBook.address || '',
+            city: user.addressBook.city || '',
+            pincode: user.addressBook.pincode || state.config.defaultPincode || '713301'
+          };
+        }
+        localStorage.removeItem(GUEST_CART_KEY);
+      }
+
+      let syncTimer = null;
+      function syncAccountToCloud() {
+        if (!ui.currentUser || !ui.sessionToken) {
+          try { localStorage.setItem(GUEST_CART_KEY, JSON.stringify(state.cart)); } catch {}
+          return;
+        }
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => {
+          apiCall('sync_account', {
+            cart: state.cart,
+            savedForLater: state.savedForLater,
+            wishlist: state.wishlist,
+            addressBook: {
+              name: ui.checkout.name, phone: ui.checkout.phone, email: ui.checkout.email,
+              address: ui.checkout.address, city: ui.checkout.city, pincode: ui.checkout.pincode
+            }
+          }).catch(() => {});
+        }, 300);
+      }
+
+      async function saveStoreToCloud(successMsg = 'Saved live to cloud backend!') {
+        ui.busy = true;
+        render();
+        try {
+          const data = await apiCall('admin_save_store', {
+            store: {
+              config: state.config,
+              features: state.features,
+              categories: state.categories,
+              heroSlides: state.heroSlides,
+              coupons: state.coupons,
+              sizeChart: state.sizeChart,
+              faqs: state.faqs,
+              products: state.products
+            }
+          });
+          applyStoreData(data.store);
+          showToast(successMsg, 'success');
+        } catch (err) {
+          showToast(err.message || 'Save failed', 'error');
+          if (/expired/i.test(String(err.message || ''))) {
+            ui.ownerUnlocked = false;
+            ui.adminToken = '';
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            ui.view = 'home';
+          }
+        } finally {
+          ui.busy = false;
+          render();
+        }
+      }
+
+      async function bootstrapApp() {
+        ui.loading = true;
+        ui.backendError = '';
+        render();
+        try {
+          const boot = await apiCall('bootstrap');
+          applyStoreData(boot.store);
+          if (ui.sessionToken) {
+            try {
+              const me = await apiCall('me');
+              applyUserPayload(me.user, me.orders);
+            } catch {
+              ui.sessionToken = '';
+              localStorage.removeItem(SESSION_KEY);
+            }
+          }
+          if (ui.adminToken) {
+            try {
+              const adm = await apiCall('admin_list_orders');
+              state.adminOrders = adm.orders || [];
+              ui.ownerUnlocked = true;
+            } catch {
+              ui.adminToken = '';
+              ui.ownerUnlocked = false;
+              sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            }
+          }
+        } catch (err) {
+          ui.backendError = err.message || 'Could not reach NextKart backend server.';
+        } finally {
+          ui.loading = false;
+          render();
+          checkHashRoute();
+        }
+      }
+
+      function darkenHex(hex, percent) {
+        try {
+          const clean = String(hex || '').replace('#', '');
+          if (clean.length !== 6) return hex;
+          const num = parseInt(clean, 16);
+          const r = Math.max(0, Math.floor(((num >> 16) & 255) * (1 - percent)));
+          const g = Math.max(0, Math.floor(((num >> 8) & 255) * (1 - percent)));
+          const b = Math.max(0, Math.floor((num & 255) * (1 - percent)));
+          return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+        } catch { return hex; }
+      }
+
+      function applyTheme() {
+        const t = state.config.theme || {};
+        const root = document.documentElement;
+        root.style.setProperty('--brand-primary', t.primary || '#111827');
+        root.style.setProperty('--brand-secondary', t.secondary || '#1f2937');
+        root.style.setProperty('--brand-accent', t.accent || '#ea580c');
+        root.style.setProperty('--brand-accent-hover', darkenHex(t.accent || '#ea580c', 0.14));
+        root.style.setProperty('--brand-bg', t.bg || '#f8fafc');
+        root.style.setProperty('--brand-radius', t.radius || '12px');
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function slugify(str) {
+        return String(str || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+      }
+      function cleanWhatsApp(num) { return String(num || '').replace(/\D/g, ''); }
+      function formatINR(num) { return '₹' + Number(num || 0).toLocaleString('en-IN'); }
+      function getAvgRating(p) {
+        if (!p.reviews || !p.reviews.length) return 4.8;
+        const sum = p.reviews.reduce((a, r) => a + Number(r.rating || 5), 0);
+        return Math.round((sum / p.reviews.length) * 10) / 10;
+      }
+      function getDiscountPct(price, mrp) {
+        if (!mrp || mrp <= price) return 0;
+        return Math.round(((mrp - price) / mrp) * 100);
+      }
+      function getEstimatedDeliveryLabel(orderOrDays) {
+        const days = typeof orderOrDays === 'number' ? orderOrDays : Math.max(1, Number((orderOrDays && orderOrDays.deliveryDays) || 4));
+        const start = new Date(Date.now() + days * 86400000);
+        const end = new Date(Date.now() + (days + 2) * 86400000);
+        const fmt = (d) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        return days === 1 ? `By tomorrow (${fmt(start)})` : `By ${fmt(start)} – ${fmt(end)}`;
+      }
+      function getOrderProgressIndex(status) {
+        if (!status || status === 'Pending Verification') return 0;
+        if (status === 'Cancelled') return -1;
+        if (status === 'Return Requested' || status === 'Exchange Requested') return 4;
+        const idx = ORDER_STAGES.indexOf(status);
+        return idx >= 0 ? idx : 0;
+      }
+      function renderOrderTimelineBar(order) {
+        if (!order) return '';
+        if (order.status === 'Cancelled') {
+          return `<div class="mt-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">Order Cancelled</div>`;
+        }
+        const activeIdx = getOrderProgressIndex(order.status);
+        return `
+          <div class="mt-3 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between gap-1 text-[10px] font-bold text-slate-500 mb-1.5">
+              ${ORDER_STAGES.map((st, i) => `<span class="${i <= activeIdx ? 'text-emerald-700' : 'text-slate-400'} truncate">${esc(st)}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${ORDER_STAGES.map((_, i) => `<div class="h-1.5 rounded-full ${i <= activeIdx ? 'bg-emerald-600' : 'bg-slate-200'}"></div>`).join('')}
+            </div>
+            ${(order.status === 'Return Requested' || order.status === 'Exchange Requested') ? `
+              <div class="mt-2 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">
+                ${esc(order.status)} submitted • ${esc(state.config.returnDays)}-day exchange policy active
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const bg = type === 'error' ? 'bg-red-600' : type === 'success' ? 'bg-emerald-600' : 'bg-slate-900';
+        el.className = `toast-enter pointer-events-auto ${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 max-w-xs`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2800);
+      }
+
+      function openConfirm(title, message, confirmLabel, onConfirm, danger = false) {
+        ui.confirmModal = { title, message, confirmLabel, onConfirm, danger };
+        render();
+      }
+
+      function compressImageFile(file, maxW = 900, quality = 0.8) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              const scale = Math.min(1, maxW / img.width);
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              let out = canvas.toDataURL('image/webp', quality);
+              if (!out || !out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', quality);
+              resolve(out);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function getCartTotals() {
+        const subtotal = state.cart.reduce((sum, item) => {
+          const p = state.products.find(x => x.id === item.productId);
+          return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+        let discount = 0;
+        if (state.features.coupons && ui.appliedCouponCode) {
+          const cp = state.coupons.find(c => c.active && c.code.toUpperCase() === ui.appliedCouponCode.toUpperCase());
+          if (cp && subtotal >= (cp.minOrder || 0)) {
+            discount = cp.type === 'percent' ? Math.round(subtotal * (cp.value / 100)) : Math.min(subtotal, cp.value);
+          }
+        }
+        return { subtotal, discount, shipping: 0, total: Math.max(0, subtotal - discount) };
+      }
+
+      function addToCart(productId, size, color, qty = 1, openDrawer = true) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        if (!(p.stock > 0)) { showToast('Sorry, this T-shirt is sold out', 'error'); return; }
+        const chosenSize = size || (p.sizes && p.sizes[0]) || 'M';
+        const chosenColor = color || (p.colors && p.colors[0]) || 'Default';
+        const existing = state.cart.find(c => c.productId === productId && c.size === chosenSize && c.color === chosenColor);
+        if (existing) existing.qty = Math.min(p.stock, existing.qty + qty);
+        else state.cart.push({ productId, size: chosenSize, color: chosenColor, qty: Math.min(p.stock, Math.max(1, qty)) });
+        syncAccountToCloud();
+        if (openDrawer) ui.cartOpen = true;
+        showToast(`Added ${p.title} (${chosenSize}) to cart`, 'success');
+        render();
+      }
+
+      function toggleWishlist(productId) {
+        const idx = state.wishlist.indexOf(productId);
+        if (idx >= 0) { state.wishlist.splice(idx, 1); showToast('Removed from wishlist'); }
+        else { state.wishlist.push(productId); showToast('Saved to wishlist', 'success'); }
+        syncAccountToCloud();
+        render();
+      }
+
+      function openProduct(productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        ui.view = 'product';
+        ui.activeProductId = productId;
+        ui.productDetail = { imgIndex: 0, size: (p.sizes && p.sizes[0]) || 'M', color: (p.colors && p.colors[0]) || 'Default', qty: 1 };
+        state.recentlyViewed = [productId, ...state.recentlyViewed.filter(id => id !== productId)].slice(0, 6);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      }
+
+      function openOwnerGate() {
+        if (ui.ownerUnlocked && ui.adminToken) {
+          ui.view = 'owner';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        } else {
+          ui.ownerPinModalOpen = true;
+          render();
+        }
+      }
+
+      function checkHashRoute() {
+        const h = decodeURIComponent(window.location.hash || '');
+        if (h === '#/owner-portal' || h === '#/owner-login') { openOwnerGate(); return; }
+        if (h.startsWith('#/product/')) {
+          const slug = h.slice('#/product/'.length).replace(/\/+$/, '');
+          const match = state.products.find(p => slugify(p.title) === slug || p.id === slug);
+          if (match) openProduct(match.id);
+          return;
+        }
+        if (h === '#/checkout') { ui.view = 'checkout'; render(); return; }
+        if (h === '#/orders') { ui.view = 'orders'; render(); return; }
+        if (h === '#/wishlist') { ui.view = 'wishlist'; render(); return; }
+        if (h === '#/contact') { ui.view = 'contact'; render(); return; }
+      }
+
+      window.addEventListener('hashchange', checkHashRoute);
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); openOwnerGate(); }
+        if (e.key === 'Escape') {
+          ui.lightboxImg = null; ui.sizeGuideOpen = false; ui.ownerPinModalOpen = false;
+          ui.authModalOpen = false; ui.activePolicyModal = null; ui.invoiceOrderId = null;
+          ui.confirmModal = null; ui.cartOpen = false; render();
+        }
+      });
+
+      function renderBrandLogo(compact = false) {
+        const c = state.config;
+        const showImg = c.logoUrl && (c.logoMode === 'both' || c.logoMode === 'image');
+        const showText = !c.logoUrl || c.logoMode === 'both' || c.logoMode === 'text';
+        return `
+          <div class="flex items-center gap-2 min-w-0">
+            ${showImg
+              ? `<img src="${esc(c.logoUrl)}" alt="${esc(c.brandName)} logo" class="${compact ? 'h-7 sm:h-8' : 'h-8 sm:h-9'} w-auto max-w-[120px] object-contain rounded-lg shrink-0" />`
+              : `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-accent flex items-center justify-center text-white font-extrabold shrink-0"><i data-lucide="shirt" class="w-4 h-4 sm:w-5 sm:h-5"></i></div>`}
+            ${showText ? `
+              <div class="leading-tight text-left min-w-0">
+                <div class="font-display font-extrabold ${compact ? 'text-sm sm:text-base' : 'text-base sm:text-lg'} tracking-tight text-white truncate">${esc(c.brandName)}</div>
+                <div class="hidden sm:block text-[11px] text-slate-300 font-medium tracking-wide truncate">${esc(c.tagline)}</div>
+              </div>` : ''}
+          </div>`;
+      }
+
+      function renderHeader() {
+        const f = state.features;
+        const c = state.config;
+        const cartCount = state.cart.reduce((s, i) => s + i.qty, 0);
+        const wishCount = state.wishlist.length;
+        return `
+          ${ui.backendError ? `
+            <div class="bg-rose-600 text-white text-xs font-semibold py-2 px-4 text-center">
+              Cloud backend not reachable yet: ${esc(ui.backendError)}
+            </div>` : ''}
+          ${f.maintenanceBanner ? `
+            <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold py-2 px-4 text-center">${esc(c.maintenanceNotice)}</div>` : ''}
+          ${f.announcementBar ? `
+            <div class="bg-brand-secondary text-slate-100 text-xs py-2 px-4 text-center border-b border-white/10">${esc(c.announcementText)}</div>` : ''}
+          <header class="bg-brand-primary text-white sticky top-0 z-40 shadow-md w-full">
+            <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-3 md:gap-6">
+              <button type="button" data-action="go-home" class="min-w-0 shrink focus:outline-none">${renderBrandLogo()}</button>
+              ${f.searchBar ? `
+                <div class="flex-1 max-w-xl hidden md:flex items-center bg-white/10 focus-within:bg-white focus-within:text-slate-900 rounded-xl px-3.5 py-2 border border-white/15 transition">
+                  <i data-lucide="search" class="w-4 h-4 opacity-70 mr-2.5 shrink-0"></i>
+                  <input id="desktopSearchInput" type="text" value="${esc(ui.searchQuery)}" placeholder="Search T-shirts by style, fit, GSM, or color..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-300 focus:placeholder:text-slate-400" />
+                  ${ui.searchQuery ? `<button type="button" data-action="clear-search" class="ml-2"><i data-lucide="x" class="w-4 h-4"></i></button>` : ''}
+                </div>` : '<div class="flex-1"></div>'}
+              <div class="flex items-center gap-1 sm:gap-2.5 ml-auto shrink-0">
+                ${f.sizeGuide ? `<button type="button" data-action="open-size-guide" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition"><i data-lucide="ruler" class="w-3.5 h-3.5"></i> Size Guide</button>` : ''}
+                <button type="button" data-action="go-orders" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition ${ui.view === 'orders' ? 'bg-white/15' : ''}"><i data-lucide="package" class="w-4 h-4"></i> Orders</button>
+                ${f.wishlist ? `
+                  <button type="button" data-action="go-wishlist" class="relative p-1.5 sm:p-2 rounded-lg hover:bg-white/10 transition" aria-label="Wishlist">
+                    <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    ${wishCount ? `<span class="absolute -top-0.5 -right-0.5 bg-brand-accent text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">${wishCount}</span>` : ''}
+                  </button>` : ''}
+                ${ui.currentUser ? `
+                  <button type="button" data-action="open-auth" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+                    <i data-lucide="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    <span class="max-w-[64px] sm:max-w-none truncate">${esc(ui.currentUser.name.split(' ')[0])}</span>
+                  </button>` : `
+                  <div class="inline-flex items-center gap-1 sm:gap-1.5">
+                    <button type="button" data-action="open-login" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg border border-white/25 hover:bg-white/10 transition whitespace-nowrap">Login</button>
+                    <button type="button" data-action="open-signup" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">Sign Up</button>
+                  </div>`}
+                <button type="button" data-action="open-cart" class="relative inline-flex items-center gap-1 sm:gap-1.5 bg-brand-accent text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-sm transition whitespace-nowrap">
+                  <i data-lucide="shopping-bag" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                  <span class="hidden sm:inline">Cart</span>
+                  <span class="bg-black/25 px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px]">${cartCount}</span>
+                </button>
+              </div>
+            </div>
+            ${f.searchBar ? `
+              <div class="px-4 pb-3 md:hidden">
+                <div class="flex items-center bg-white/10 focus-within:bg-white focus-within:text-slate-900 rounded-xl px-3 py-2 border border-white/15">
+                  <i data-lucide="search" class="w-4 h-4 opacity-70 mr-2 shrink-0"></i>
+                  <input id="mobileSearchInput" type="text" value="${esc(ui.searchQuery)}" placeholder="Search T-shirts..." class="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-300" />
+                  ${ui.searchQuery ? `<button type="button" data-action="clear-search" class="ml-2"><i data-lucide="x" class="w-4 h-4"></i></button>` : ''}
+                </div>
+              </div>` : ''}
+            ${f.categoryStrip && ui.view !== 'owner' ? `
+              <nav class="bg-brand-secondary border-t border-white/10">
+                <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  <button type="button" data-action="select-category" data-cat="All" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${ui.selectedCategory === 'All' && ui.view === 'home' ? 'bg-brand-accent text-white' : 'text-slate-200 hover:bg-white/10'}">All T-Shirts</button>
+                  ${state.categories.map(cat => `<button type="button" data-action="select-category" data-cat="${esc(cat)}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${ui.selectedCategory === cat && ui.view === 'home' ? 'bg-brand-accent text-white' : 'text-slate-200 hover:bg-white/10'}">${esc(cat)}</button>`).join('')}
+                </div>
+              </nav>` : ''}
+          </header>`;
+      }
+
+      function renderProductCard(p) {
+        const disc = getDiscountPct(p.price, p.mrp);
+        const rating = getAvgRating(p);
+        const inWish = state.wishlist.includes(p.id);
+        const img = (p.images && p.images[0]) || '';
+        return `
+          <article class="bg-white card-radius border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col group">
+            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" data-action="open-product" data-id="${esc(p.id)}">
+              ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />` : `<div class="w-full h-full flex flex-col items-center justify-center text-slate-400 gap-1.5"><i data-lucide="shirt" class="w-10 h-10 opacity-50"></i><span class="text-[11px]">No photo</span></div>`}
+              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
+                ${p.badge ? `<span class="bg-brand-primary text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">${esc(p.badge)}</span>` : ''}
+                ${disc > 0 ? `<span class="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full w-fit">${disc}% OFF</span>` : ''}
+              </div>
+              ${state.features.wishlist ? `
+                <button type="button" data-action="toggle-wishlist" data-id="${esc(p.id)}" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center ${inWish ? 'text-rose-500' : 'text-slate-500'}">
+                  <i data-lucide="heart" class="w-4 h-4 ${inWish ? 'fill-current' : ''}"></i>
+                </button>` : ''}
+              <span class="absolute bottom-2.5 left-2.5 bg-white/90 text-slate-800 text-[10px] font-semibold px-2 py-0.5 rounded-md">${esc(p.fit || 'Regular')} Fit</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                <span class="font-semibold uppercase">${esc(p.category)}</span>
+                <span class="inline-flex items-center gap-0.5 font-semibold text-slate-700"><i data-lucide="star" class="w-3 h-3 text-amber-500 fill-current"></i> ${rating}</span>
+              </div>
+              <h3 data-action="open-product" data-id="${esc(p.id)}" class="font-bold text-slate-900 text-sm sm:text-base leading-snug mb-1.5 cursor-pointer hover:text-brand-accent line-clamp-2">${esc(p.title)}</h3>
+              <p class="text-xs text-slate-500 mb-1.5 line-clamp-1">${esc(p.fabric || '100% Cotton')}</p>
+              <p class="text-[11px] font-semibold text-emerald-700 mb-2.5 inline-flex items-center gap-1"><i data-lucide="truck" class="w-3 h-3 shrink-0"></i><span>Free delivery ${esc(getEstimatedDeliveryLabel(Number(p.deliveryDays || 3)))}</span></p>
+              <div class="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-extrabold text-base sm:text-lg text-slate-900">${formatINR(p.price)}</span>
+                  ${p.mrp > p.price ? `<span class="text-xs text-slate-400 line-through ml-1.5">${formatINR(p.mrp)}</span>` : ''}
+                </div>
+                <button type="button" data-action="quick-add" data-id="${esc(p.id)}" class="bg-brand-accent text-white text-xs font-bold px-3 py-2 rounded-lg inline-flex items-center gap-1" ${p.stock <= 0 ? 'disabled' : ''}>
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> ${p.stock <= 0 ? 'Sold Out' : 'Add'}
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function renderHome() {
+        let products = [...state.products];
+        if (ui.selectedCategory !== 'All') products = products.filter(p => p.category === ui.selectedCategory);
+        if (ui.selectedSizeFilter !== 'All') products = products.filter(p => (p.sizes || []).includes(ui.selectedSizeFilter));
+        if (ui.selectedFitFilter !== 'All') products = products.filter(p => (p.fit || 'Regular') === ui.selectedFitFilter);
+        if (ui.searchQuery.trim()) {
+          const q = ui.searchQuery.trim().toLowerCase();
+          products = products.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.fabric || '').toLowerCase().includes(q));
+        }
+        if (ui.sortBy === 'price-asc') products.sort((a, b) => a.price - b.price);
+        else if (ui.sortBy === 'price-desc') products.sort((a, b) => b.price - a.price);
+        else if (ui.sortBy === 'rating') products.sort((a, b) => getAvgRating(b) - getAvgRating(a));
+
+        const slide = state.heroSlides[ui.heroIndex % Math.max(1, state.heroSlides.length)];
+        return `
+          ${state.features.heroCarousel && slide ? `
+            <section class="max-w-7xl mx-auto px-4 pt-5 pb-2 w-full">
+              <div class="relative overflow-hidden card-radius min-h-[240px] sm:min-h-[320px] flex items-center shadow-lg bg-slate-900">
+                ${slide.image ? `<img src="${esc(slide.image)}" alt="${esc(slide.title)}" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+                <div class="absolute inset-0" style="background:${esc(slide.bgGradient || 'linear-gradient(125deg,#111827,#334155)')}"></div>
+                <div class="relative z-10 max-w-xl p-6 sm:p-10 text-white">
+                  <span class="inline-block text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-white/15 border border-white/20 mb-3">${esc(slide.tag)}</span>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">${esc(slide.title)}</h1>
+                  <p class="text-sm sm:text-base text-slate-200 mb-6">${esc(slide.subtitle)}</p>
+                  <button type="button" data-action="hero-cta" data-cat="${esc(slide.ctaCategory || 'All')}" class="bg-brand-accent text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md inline-flex items-center gap-2">${esc(slide.ctaText || 'Shop T-Shirts')} <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            </section>` : ''}
+          <section class="max-w-7xl mx-auto px-4 py-6 w-full">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${ui.selectedCategory === 'All' ? 'All T-Shirts' : esc(ui.selectedCategory)} <span class="text-sm font-medium text-slate-400">(${products.length})</span></h2>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                  <span class="text-[11px] font-semibold text-slate-500 px-2">Size:</span>
+                  <select id="sizeFilterSelect" class="text-xs font-semibold bg-transparent pr-2 py-1 focus:outline-none">
+                    <option value="All" ${ui.selectedSizeFilter === 'All' ? 'selected' : ''}>Any</option>
+                    ${ALL_SIZES.map(s => `<option value="${s}" ${ui.selectedSizeFilter === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                  <span class="text-[11px] font-semibold text-slate-500 px-2">Fit:</span>
+                  <select id="fitFilterSelect" class="text-xs font-semibold bg-transparent pr-2 py-1 focus:outline-none">
+                    <option value="All" ${ui.selectedFitFilter === 'All' ? 'selected' : ''}>Any</option>
+                    ${ALL_FITS.map(ft => `<option value="${ft}" ${ui.selectedFitFilter === ft ? 'selected' : ''}>${ft}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1">
+                  <span class="text-[11px] font-semibold text-slate-500 px-2">Sort:</span>
+                  <select id="sortSelect" class="text-xs font-semibold bg-transparent pr-2 py-1 focus:outline-none">
+                    <option value="featured" ${ui.sortBy === 'featured' ? 'selected' : ''}>Featured</option>
+                    <option value="price-asc" ${ui.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                    <option value="price-desc" ${ui.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                    <option value="rating" ${ui.sortBy === 'rating' ? 'selected' : ''}>Top Rated</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            ${ui.loading ? `<div class="bg-white card-radius border border-slate-200 p-12 text-center text-sm text-slate-500">Loading store from cloud server...</div>`
+              : products.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${products.map(renderProductCard).join('')}</div>`
+              : `<div class="bg-white card-radius border border-slate-200 p-12 text-center"><i data-lucide="shirt" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i><h3 class="font-bold text-slate-800 mb-1">${state.products.length === 0 ? 'Fresh T-Shirt Drop Coming Soon' : 'No matching T-shirts found'}</h3><p class="text-sm text-slate-500">Add T-shirts from the Owner Portal or clear your filters.</p></div>`}
+          </section>`;
+      }
+
+      function renderProductDetail() {
+        const p = state.products.find(x => x.id === ui.activeProductId);
+        if (!p) return renderHome();
+        const images = (p.images && p.images.length) ? p.images : [];
+        const activeImg = images[ui.productDetail.imgIndex] || images[0] || '';
+        const disc = getDiscountPct(p.price, p.mrp);
+        return `
+          <section class="max-w-7xl mx-auto px-4 py-6 w-full fade-in">
+            <button type="button" data-action="go-home" class="text-xs font-bold text-brand-accent hover:underline mb-4 inline-block">← Back to All T-Shirts</button>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white card-radius border border-slate-200 p-5 sm:p-8 shadow-sm">
+              <div class="lg:col-span-6 space-y-3">
+                <div class="relative aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden ${activeImg ? 'cursor-zoom-in' : ''}" ${activeImg ? `data-action="open-lightbox" data-img="${esc(activeImg)}"` : ''}>
+                  ${activeImg ? `<img src="${esc(activeImg)}" alt="${esc(p.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center text-slate-400"><i data-lucide="shirt" class="w-12 h-12 opacity-40"></i></div>`}
+                </div>
+                ${images.length > 1 ? `<div class="flex gap-2.5 overflow-x-auto">${images.map((im, idx) => `<button type="button" data-action="pd-img" data-idx="${idx}" class="w-20 h-16 rounded-lg overflow-hidden border-2 shrink-0 ${idx === ui.productDetail.imgIndex ? 'border-brand-accent' : 'border-slate-200'}"><img src="${esc(im)}" class="w-full h-full object-cover" /></button>`).join('')}</div>` : ''}
+              </div>
+              <div class="lg:col-span-6 flex flex-col">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent mb-1">${esc(p.brand || state.config.brandName)} • ${esc(p.category)}</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">${esc(p.title)}</h1>
+                <div class="flex items-baseline gap-3 mb-5 pb-4 border-b border-slate-100">
+                  <span class="text-3xl font-extrabold text-slate-900">${formatINR(p.price)}</span>
+                  ${p.mrp > p.price ? `<span class="text-base text-slate-400 line-through">${formatINR(p.mrp)}</span>` : ''}
+                  ${disc > 0 ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">${disc}% OFF</span>` : ''}
+                  <span class="text-xs text-slate-400 ml-auto">${p.stock > 0 ? `${p.stock} in stock` : 'Out of stock'}</span>
+                </div>
+                <div class="mb-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase text-slate-700">Size: <span class="text-brand-accent">${esc(ui.productDetail.size)}</span></span>
+                    <button type="button" data-action="open-size-guide" class="text-xs font-semibold text-brand-accent hover:underline">Size Guide</button>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${(p.sizes || ['S','M','L','XL']).map(sz => `<button type="button" data-action="pd-size" data-size="${esc(sz)}" class="min-w-[48px] px-3.5 py-2 rounded-xl text-xs font-bold border ${ui.productDetail.size === sz ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-slate-800 border-slate-200'}">${esc(sz)}</button>`).join('')}
+                  </div>
+                </div>
+                ${(p.colors && p.colors.length) ? `
+                  <div class="mb-5">
+                    <span class="text-xs font-bold uppercase text-slate-700 block mb-2">Color: <span class="text-brand-accent">${esc(ui.productDetail.color)}</span></span>
+                    <div class="flex flex-wrap gap-2">
+                      ${p.colors.map(col => `<button type="button" data-action="pd-color" data-color="${esc(col)}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${ui.productDetail.color === col ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-slate-700 border-slate-200'}">${esc(col)}</button>`).join('')}
+                    </div>
+                  </div>` : ''}
+                <div class="flex flex-wrap items-center gap-3 mb-5">
+                  <div class="flex items-center border border-slate-200 rounded-xl bg-slate-50">
+                    <button type="button" data-action="pd-qty" data-delta="-1" class="px-3 py-2.5 font-bold">−</button>
+                    <span class="px-4 py-2 text-sm font-bold">${ui.productDetail.qty}</span>
+                    <button type="button" data-action="pd-qty" data-delta="1" class="px-3 py-2.5 font-bold">+</button>
+                  </div>
+                  <button type="button" data-action="pd-add-cart" class="flex-1 bg-brand-accent text-white font-bold text-sm px-6 py-3 rounded-xl" ${p.stock <= 0 ? 'disabled' : ''}>Add to Cart</button>
+                  <button type="button" data-action="pd-buy-now" class="flex-1 bg-brand-primary text-white font-bold text-sm px-6 py-3 rounded-xl" ${p.stock <= 0 ? 'disabled' : ''}>Buy Now</button>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 mb-4 space-y-2 text-xs text-emerald-900">
+                  <div class="font-bold">FREE Delivery ${esc(getEstimatedDeliveryLabel(Number(p.deliveryDays || 3)))} • Fulfilled by ${esc(state.config.brandName)}</div>
+                  <div class="grid grid-cols-3 gap-2 pt-2 border-t border-emerald-200 text-[11px] font-semibold">
+                    <span>✓ ${esc(state.config.returnDays)}-Day Exchange</span>
+                    <span>✓ ${state.features.codPayment ? 'COD Ready' : 'UPI Prepaid'}</span>
+                    <span>✓ Cloud Account Protected</span>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${esc(p.description)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+              <div class="bg-white card-radius border border-slate-200 p-6">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-4">Customer Reviews (${(p.reviews || []).length})</h3>
+                <div class="space-y-3 mb-5">
+                  ${(p.reviews || []).length ? p.reviews.map(r => `<div class="border-b border-slate-100 pb-3"><div class="flex justify-between text-xs"><span class="font-bold">${esc(r.user)}</span><span class="text-slate-400">${esc(r.date)}</span></div><div class="text-amber-500 text-xs">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div><p class="text-xs text-slate-600 mt-1">${esc(r.text)}</p></div>`).join('') : '<p class="text-xs text-slate-500">No reviews yet.</p>'}
+                </div>
+                <form id="addReviewForm" class="space-y-2.5 bg-slate-50 p-4 rounded-xl">
+                  <div class="text-xs font-bold">Write a Review (login required)</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input name="user" required placeholder="Your name" value="${esc(ui.currentUser ? ui.currentUser.name : '')}" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs" />
+                    <select name="rating" class="bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select>
+                  </div>
+                  <textarea name="text" required rows="2" placeholder="How is the cotton quality and fit?" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs"></textarea>
+                  <button type="submit" class="bg-brand-primary text-white text-xs font-bold px-4 py-2 rounded-lg">Submit Review</button>
+                </form>
+              </div>
+              <div class="bg-white card-radius border border-slate-200 p-6">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-4">Questions & Answers (${(p.qa || []).length})</h3>
+                <div class="space-y-3 mb-5">
+                  ${(p.qa || []).length ? p.qa.map(item => `<div class="border-b border-slate-100 pb-3 text-xs"><div class="font-bold">Q: ${esc(item.q)}</div><div class="text-slate-600 mt-1">A: ${esc(item.a)}</div></div>`).join('') : '<p class="text-xs text-slate-500">Ask about sizing or fabric below.</p>'}
+                </div>
+                <form id="addQaForm" class="space-y-2.5 bg-slate-50 p-4 rounded-xl">
+                  <input name="q" required placeholder="Ask a question..." class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs" />
+                  <button type="submit" class="bg-brand-primary text-white text-xs font-bold px-4 py-2 rounded-lg">Post Question</button>
+                </form>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderCheckout() {
+        if (!ui.currentUser) {
+          return `
+            <section class="max-w-3xl mx-auto px-4 py-16 text-center">
+              <i data-lucide="user-check" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+              <h2 class="text-xl font-extrabold text-slate-900 mb-2">Login or Sign Up to Place an Order</h2>
+              <p class="text-sm text-slate-500 mb-6">Your account, address, and every order are saved securely on the cloud server.</p>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" data-action="open-login" class="bg-brand-primary text-white text-sm font-bold px-6 py-3 rounded-xl">Login</button>
+                <button type="button" data-action="open-signup" class="bg-brand-accent text-white text-sm font-bold px-6 py-3 rounded-xl">Sign Up</button>
+              </div>
+            </section>`;
+        }
+        if (!state.cart.length) {
+          return `<section class="max-w-3xl mx-auto px-4 py-16 text-center"><h2 class="text-xl font-extrabold mb-2">Your cart is empty</h2><button type="button" data-action="go-home" class="bg-brand-accent text-white text-sm font-bold px-6 py-3 rounded-xl mt-4">Browse T-Shirts</button></section>`;
+        }
+        const totals = getCartTotals();
+        const upiLink = `upi://pay?pa=${encodeURIComponent(state.config.upiId)}&pn=${encodeURIComponent(state.config.upiName || state.config.brandName)}&am=${totals.total}&cu=INR&tn=${encodeURIComponent(state.config.brandName + ' Order')}`;
+        return `
+          <section class="max-w-6xl mx-auto px-4 py-8 w-full fade-in">
+            <h1 class="text-2xl font-extrabold text-slate-900 mb-6">Secure Cloud Checkout</h1>
+            <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white card-radius border border-slate-200 p-6">
+                  <h2 class="text-base font-extrabold text-slate-900 mb-4">1. Delivery Details (Saved to Your Account)</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label><input name="name" required value="${esc(ui.checkout.name || ui.currentUser.name)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Phone *</label><input name="phone" required value="${esc(ui.checkout.phone || ui.currentUser.phone)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" /></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Email</label><input name="email" type="email" value="${esc(ui.checkout.email || ui.currentUser.email)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" /></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Shipping Address *</label><textarea name="address" required rows="2" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">${esc(ui.checkout.address)}</textarea></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">City *</label><input name="city" required value="${esc(ui.checkout.city)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" /></div>
+                    <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pincode *</label><input name="pincode" required maxlength="6" value="${esc(ui.checkout.pincode)}" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" /></div>
+                  </div>
+                </div>
+                <div class="bg-white card-radius border border-slate-200 p-6">
+                  <h2 class="text-base font-extrabold text-slate-900 mb-4">2. Payment Method</h2>
+                  <div class="space-y-3">
+                    ${state.features.upiPayment ? `
+                      <label class="flex items-start gap-3 p-4 rounded-xl border cursor-pointer ${ui.checkout.paymentMethod === 'upi' ? 'border-brand-accent bg-orange-50/40' : 'border-slate-200'}">
+                        <input type="radio" name="paymentMethod" value="upi" ${ui.checkout.paymentMethod === 'upi' ? 'checked' : ''} class="mt-1" />
+                        <div><div class="font-bold text-sm">UPI Instant Pay (QR / GPay / PhonePe)</div><div class="text-xs text-slate-500">Pay ${formatINR(totals.total)} to ${esc(state.config.upiId)}</div></div>
+                      </label>` : ''}
+                    ${state.features.codPayment ? `
+                      <label class="flex items-start gap-3 p-4 rounded-xl border cursor-pointer ${ui.checkout.paymentMethod === 'cod' ? 'border-brand-accent bg-orange-50/40' : 'border-slate-200'}">
+                        <input type="radio" name="paymentMethod" value="cod" ${ui.checkout.paymentMethod === 'cod' ? 'checked' : ''} class="mt-1" />
+                        <div><div class="font-bold text-sm">Cash on Delivery (COD)</div><div class="text-xs text-slate-500">Pay when your T-shirt arrives.</div></div>
+                      </label>` : ''}
+                  </div>
+                  ${state.features.upiPayment && ui.checkout.paymentMethod === 'upi' ? `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center gap-5">
+                      <div id="upiQrBox" data-upi="${esc(upiLink)}" class="bg-white p-2.5 rounded-xl border border-slate-200 shrink-0"></div>
+                      <div class="flex-1 space-y-2.5 w-full">
+                        <div class="text-xs font-bold">UPI ID: <span class="text-brand-accent select-all">${esc(state.config.upiId)}</span></div>
+                        <a href="${esc(upiLink)}" class="inline-flex items-center gap-1.5 bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-lg">Open UPI App</a>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">12-Digit UPI UTR Number *</label><input name="utr" value="${esc(ui.checkout.utr)}" placeholder="Enter 12-digit UTR" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs" /></div>
+                      </div>
+                    </div>` : ''}
+                </div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="bg-white card-radius border border-slate-200 p-6 sticky top-24">
+                  <h2 class="text-base font-extrabold text-slate-900 mb-4">Order Summary</h2>
+                  <div class="space-y-3 max-h-64 overflow-y-auto mb-4">
+                    ${state.cart.map(item => {
+                      const p = state.products.find(x => x.id === item.productId);
+                      if (!p) return '';
+                      return `<div class="flex items-center justify-between text-xs"><div><div class="font-bold">${esc(p.title)}</div><div class="text-slate-500">${esc(item.size)} • ${esc(item.color)} × ${item.qty}</div></div><div class="font-bold">${formatINR(p.price * item.qty)}</div></div>`;
+                    }).join('')}
+                  </div>
+                  <div class="border-t border-slate-100 pt-3 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>${formatINR(totals.subtotal)}</span></div>
+                    ${totals.discount > 0 ? `<div class="flex justify-between text-emerald-600 font-semibold"><span>Discount (${esc(ui.appliedCouponCode)})</span><span>−${formatINR(totals.discount)}</span></div>` : ''}
+                    <div class="flex justify-between text-slate-600"><span>Shipping</span><span class="text-emerald-600 font-semibold">FREE</span></div>
+                    <div class="flex justify-between font-extrabold text-base pt-2 border-t border-slate-100"><span>Total</span><span>${formatINR(totals.total)}</span></div>
+                  </div>
+                  <button type="submit" ${ui.busy ? 'disabled' : ''} class="w-full mt-5 bg-brand-accent disabled:opacity-60 text-white font-bold text-sm py-3.5 rounded-xl shadow-md">
+                    ${ui.busy ? 'Placing Order...' : `Place Order • ${formatINR(totals.total)}`}
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>`;
+      }
+
+      function renderOrders() {
+        if (!ui.currentUser) {
+          return `
+            <section class="max-w-3xl mx-auto px-4 py-16 text-center fade-in">
+              <i data-lucide="package" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+              <h2 class="text-xl font-extrabold text-slate-900 mb-2">Login to View Your Cloud Orders</h2>
+              <p class="text-sm text-slate-500 mb-6">Your orders are saved to your cloud account and available on any device.</p>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" data-action="open-login" class="bg-brand-primary text-white text-sm font-bold px-6 py-3 rounded-xl">Login</button>
+                <button type="button" data-action="open-signup" class="bg-brand-accent text-white text-sm font-bold px-6 py-3 rounded-xl">Sign Up</button>
+              </div>
+            </section>`;
+        }
+        return `
+          <section class="max-w-5xl mx-auto px-4 py-8 w-full fade-in">
+            <div class="flex items-center justify-between mb-6">
+              <h1 class="text-2xl font-extrabold text-slate-900">Your Orders (${state.orders.length})</h1>
+              <button type="button" data-action="go-home" class="text-xs font-bold text-brand-accent hover:underline">← Back to Shop</button>
+            </div>
+            ${state.orders.length ? `<div class="space-y-4">${state.orders.map(o => `
+              <div class="bg-white card-radius border border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                  <div><span class="font-extrabold text-sm">${esc(o.id)}</span><span class="text-xs text-slate-400 ml-2">${esc(o.date)}</span></div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${o.status === 'Cancelled' ? 'bg-rose-100 text-rose-700' : 'bg-slate-100 text-slate-800'}">${esc(o.status)}</span>
+                    ${(!['Cancelled','Shipped','Out for Delivery','Delivered'].includes(o.status) && o.createdAt && (Date.now() - o.createdAt) < 86400000) ? `<button type="button" data-action="cancel-order" data-id="${esc(o.id)}" class="text-xs font-bold text-rose-600 hover:underline">Cancel</button>` : ''}
+                    <button type="button" data-action="open-invoice" data-id="${esc(o.id)}" class="text-xs font-bold text-brand-accent hover:underline">Invoice</button>
+                  </div>
+                </div>
+                <div class="space-y-1.5 mb-3">${o.items.map(it => `<div class="flex justify-between text-xs sm:text-sm"><span>${esc(it.title)} (${esc(it.size)}, ${esc(it.color)} × ${it.qty})</span><span class="font-bold">${formatINR(it.price * it.qty)}</span></div>`).join('')}</div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                  <span>Payment: <strong>${o.paymentMethod === 'upi' ? 'UPI (' + esc(o.utr || 'Pending') + ')' : 'COD'}</strong> • Delivery: <strong>${esc(getEstimatedDeliveryLabel(o))}</strong></span>
+                  <div class="flex items-center gap-3">
+                    ${o.status === 'Delivered' ? `<button type="button" data-action="request-return" data-id="${esc(o.id)}" class="text-xs font-bold text-amber-700 hover:underline">Return / Exchange</button>` : ''}
+                    <span class="text-sm font-extrabold text-slate-900">Total: ${formatINR(o.total)}</span>
+                  </div>
+                </div>
+                ${renderOrderTimelineBar(o)}
+              </div>`).join('')}</div>`
+              : `<div class="bg-white card-radius border border-slate-200 p-12 text-center"><p class="text-sm text-slate-500 mb-4">You haven't placed any orders yet.</p><button type="button" data-action="go-home" class="bg-brand-accent text-white text-xs font-bold px-5 py-2.5 rounded-xl">Shop T-Shirts</button></div>`}
+          </section>`;
+      }
+
+      function renderWishlistView() {
+        const items = state.products.filter(p => state.wishlist.includes(p.id));
+        return `
+          <section class="max-w-7xl mx-auto px-4 py-8 w-full fade-in">
+            <div class="flex items-center justify-between mb-6"><h1 class="text-2xl font-extrabold">Saved T-Shirts (${items.length})</h1><button type="button" data-action="go-home" class="text-xs font-bold text-brand-accent hover:underline">← Back to Shop</button></div>
+            ${items.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">${items.map(renderProductCard).join('')}</div>` : `<div class="bg-white card-radius border border-slate-200 p-12 text-center text-sm text-slate-500">Your wishlist is empty.</div>`}
+          </section>`;
+      }
+
+      function renderOwnerPortal() {
+        const tabs = [
+          { id: 'overview', label: 'Overview' },
+          { id: 'products', label: 'T-Shirts' },
+          { id: 'orders', label: 'Cloud Orders & Alerts' },
+          { id: 'brand', label: 'Brand & Theme' },
+          { id: 'commerce', label: 'Coupons & UPI' }
+        ];
+        const orders = state.adminOrders || [];
+        const rev = orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + Number(o.total || 0), 0);
+        const statuses = ['Pending Verification', 'Confirmed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Return Requested', 'Exchange Requested', 'Cancelled'];
+        const ep = ui.editingProductId ? state.products.find(x => x.id === ui.editingProductId) : null;
+        const currentImgs = ui.editingProductImages.length ? ui.editingProductImages : (ep ? [...ep.images] : []);
+
+        return `
+          <section class="max-w-7xl mx-auto px-4 py-6 w-full fade-in">
+            <div class="bg-slate-900 text-white card-radius p-5 sm:p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-400 mb-1">Server-Verified Owner Portal</div>
+                <h1 class="text-xl sm:text-2xl font-extrabold">${esc(state.config.brandName)} — Cloud Backend Dashboard</h1>
+                <p class="text-xs text-slate-300 mt-0.5">PIN & notification secrets live securely on Supabase. Changes publish live instantly.</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-action="go-home" class="bg-brand-accent text-white text-xs font-bold px-4 py-2.5 rounded-xl">View Store</button>
+                <button type="button" data-action="lock-owner" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl">Lock Portal</button>
+              </div>
+            </div>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3 mb-5">
+              ${tabs.map(t => `<button type="button" data-action="owner-tab" data-tab="${t.id}" class="px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap ${ui.ownerTab === t.id ? 'bg-brand-primary text-white' : 'bg-white text-slate-700 border border-slate-200'}">${t.label}</button>`).join('')}
+            </div>
+
+            ${ui.ownerTab === 'overview' ? `
+              <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white card-radius border border-slate-200 p-5"><div class="text-xs text-slate-500">Total T-Shirts</div><div class="text-2xl font-extrabold mt-1">${state.products.length}</div></div>
+                <div class="bg-white card-radius border border-slate-200 p-5"><div class="text-xs text-slate-500">Cloud Orders</div><div class="text-2xl font-extrabold mt-1">${orders.length}</div></div>
+                <div class="bg-white card-radius border border-slate-200 p-5"><div class="text-xs text-slate-500">Order Revenue</div><div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(rev)}</div></div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 card-radius p-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-emerald-950">
+                  <div class="font-extrabold text-sm">Instant Phone Push Alerts (Backend Server)</div>
+                  <div>Every time a customer places an order, your Supabase server automatically pushes an alert to your phone via <strong>ntfy</strong> / <strong>Telegram</strong>.</div>
+                </div>
+                <button type="button" data-action="test-server-alert" ${ui.busy ? 'disabled' : ''} class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Send Test Alert to My Phone</button>
+              </div>` : ''}
+
+            ${ui.ownerTab === 'products' ? `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white card-radius border border-slate-200 p-5">
+                  <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-extrabold">Your T-Shirts (${state.products.length})</h2>
+                    <button type="button" data-action="new-product" class="bg-brand-accent text-white text-xs font-bold px-3 py-1.5 rounded-lg">+ New Tee</button>
+                  </div>
+                  <div class="space-y-2.5 max-h-[600px] overflow-y-auto">
+                    ${state.products.map(p => `
+                      <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                        <div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${esc(p.title)}</div><div class="text-[11px] text-slate-500">${esc(p.category)} • ${formatINR(p.price)} • Stock: ${p.stock}</div></div>
+                        <button type="button" data-action="edit-product" data-id="${esc(p.id)}" class="text-xs font-bold text-slate-700 px-1.5">Edit</button>
+                        <button type="button" data-action="delete-product" data-id="${esc(p.id)}" class="text-xs font-bold text-rose-600 px-1.5">Del</button>
+                      </div>`).join('')}
+                  </div>
+                </div>
+                <div class="lg:col-span-7 bg-white card-radius border border-slate-200 p-6">
+                  <h2 class="text-base font-extrabold mb-4">${ep ? 'Edit T-Shirt' : 'Add New T-Shirt (Saves Live to Cloud)'}</h2>
+                  <form id="ownerProductForm" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input name="title" required value="${esc(ep ? ep.title : '')}" placeholder="T-Shirt Title *" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <select name="category" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">${state.categories.map(cat => `<option value="${esc(cat)}" ${ep && ep.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}</select>
+                      <select name="fit" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">${ALL_FITS.map(ft => `<option value="${ft}" ${ep && ep.fit === ft ? 'selected' : ''}>${ft}</option>`).join('')}</select>
+                      <input name="price" type="number" required value="${ep ? ep.price : 699}" placeholder="Selling Price ₹" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <input name="mrp" type="number" value="${ep ? ep.mrp : 1199}" placeholder="MRP ₹" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <input name="stock" type="number" value="${ep ? ep.stock : 25}" placeholder="Stock Qty" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <input name="deliveryDays" type="number" value="${ep && ep.deliveryDays ? ep.deliveryDays : 3}" placeholder="Delivery Days" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <input name="fabric" value="${esc(ep ? ep.fabric : '220 GSM 100% Combed Cotton')}" placeholder="Fabric & GSM" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <input name="colors" value="${esc(ep ? (ep.colors || []).join(', ') : 'Black, White')}" placeholder="Colors (comma-separated)" class="border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+                      <div class="sm:col-span-2 flex flex-wrap gap-2">${ALL_SIZES.map(sz => `<label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold"><input type="checkbox" name="sizes" value="${sz}" ${(ep ? (ep.sizes || []).includes(sz) : ['S','M','L','XL'].includes(sz)) ? 'checked' : ''} /> ${sz}</label>`).join('')}</div>
+                      <textarea name="description" rows="2" placeholder="Description" class="sm:col-span-2 border border-slate-200 rounded-xl px-3 py-2 text-sm">${esc(ep ? ep.description : '')}</textarea>
+                      <div class="sm:col-span-2">
+                        <div class="flex flex-wrap gap-2 mb-2">${currentImgs.map((im, idx) => `<div class="relative w-16 h-14 rounded-lg overflow-hidden border"><img src="${esc(im)}" class="w-full h-full object-cover" /><button type="button" data-action="remove-prod-img" data-idx="${idx}" class="absolute top-0 right-0 bg-black/70 text-white w-5 h-5 text-[10px]">×</button></div>`).join('')}</div>
+                        <div class="flex flex-wrap gap-2">
+                          <input id="prodImgFileInput" type="file" accept="image/*" multiple class="text-xs border border-slate-200 rounded-xl p-2 flex-1" />
+                          <input id="prodImgUrlInput" placeholder="Or paste image URL" class="text-xs border border-slate-200 rounded-xl px-3 py-2 flex-1" />
+                          <button type="button" data-action="add-prod-img-url" class="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-xl">Add URL</button>
+                        </div>
+                      </div>
+                    </div>
+                    <button type="submit" ${ui.busy ? 'disabled' : ''} class="bg-brand-accent text-white text-xs font-bold px-6 py-2.5 rounded-xl">${ep ? 'Update T-Shirt Live' : 'Publish T-Shirt Live'}</button>
+                  </form>
+                </div>
+              </div>` : ''}
+
+            ${ui.ownerTab === 'orders' ? `
+              <div class="bg-white card-radius border border-slate-200 p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold">All Cloud Orders (${orders.length})</h2>
+                  <div class="flex gap-2">
+                    <button type="button" data-action="test-server-alert" class="bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Test Phone Alert</button>
+                    <button type="button" data-action="refresh-admin-orders" class="bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Refresh Orders</button>
+                  </div>
+                </div>
+                ${orders.length ? orders.map(o => `
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs space-y-0.5">
+                      <div class="font-extrabold">${esc(o.id)} • ${esc(o.customer.name)} (${esc(o.customer.phone)}) • <span class="text-indigo-700">${esc(o.accountEmail)}</span></div>
+                      <div class="text-slate-600">${o.items.map(i => `${i.title} (${i.size}×${i.qty})`).join(', ')}</div>
+                      <div class="text-slate-500">${esc(o.customer.address)}, ${esc(o.customer.city)} - ${esc(o.customer.pincode)} • <strong>${formatINR(o.total)}</strong> (${o.paymentMethod === 'upi' ? 'UPI: ' + esc(o.utr) : 'COD'})</div>
+                    </div>
+                    <select data-action="admin-order-status" data-id="${esc(o.id)}" class="border border-slate-200 bg-white rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                      ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </div>`).join('') : '<p class="text-xs text-slate-500">No customer orders yet.</p>'}
+              </div>` : ''}
+
+            ${ui.ownerTab === 'brand' ? `
+              <form id="ownerBrandForm" class="bg-white card-radius border border-slate-200 p-6 space-y-4">
+                <h2 class="text-base font-extrabold">Brand, Contact & Theme</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">Store Name</label><input name="brandName" value="${esc(state.config.brandName)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tagline</label><input name="tagline" value="${esc(state.config.tagline)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">WhatsApp</label><input name="whatsapp" value="${esc(state.config.whatsapp)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">Email</label><input name="email" value="${esc(state.config.email)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                  <div class="md:col-span-2"><label class="block text-xs font-semibold text-slate-600 mb-1">Announcement Bar</label><input name="announcementText" value="${esc(state.config.announcementText)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">Primary Color</label><input type="color" name="themePrimary" value="${esc(state.config.theme.primary)}" class="w-full h-10 rounded-xl border p-1" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">Accent Color</label><input type="color" name="themeAccent" value="${esc(state.config.theme.accent)}" class="w-full h-10 rounded-xl border p-1" /></div>
+                </div>
+                <button type="submit" class="bg-brand-accent text-white text-xs font-bold px-6 py-2.5 rounded-xl">Save Brand Live</button>
+              </form>` : ''}
+
+            ${ui.ownerTab === 'commerce' ? `
+              <form id="ownerCommerceForm" class="bg-white card-radius border border-slate-200 p-6 space-y-4">
+                <h2 class="text-base font-extrabold">UPI Payment Settings</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">UPI ID</label><input name="upiId" value="${esc(state.config.upiId)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-mono" /></div>
+                  <div><label class="block text-xs font-semibold text-slate-600 mb-1">UPI Payee Name</label><input name="upiName" value="${esc(state.config.upiName)}" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+                </div>
+                <button type="submit" class="bg-brand-accent text-white text-xs font-bold px-6 py-2.5 rounded-xl">Save UPI Settings Live</button>
+              </form>` : ''}
+          </section>`;
+      }
+
+      function renderCartDrawer() {
+        if (!ui.cartOpen) return '';
+        const totals = getCartTotals();
+        return `
+          <div class="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm" data-backdrop="close-cart">
+            <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
+              <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+                <h2 class="font-extrabold text-base">Your Bag (${state.cart.reduce((s, i) => s + i.qty, 0)})</h2>
+                <button type="button" data-action="close-cart" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+              </div>
+              <div class="flex-1 overflow-y-auto p-4 space-y-3">
+                ${state.cart.length ? state.cart.map((item, idx) => {
+                  const p = state.products.find(x => x.id === item.productId);
+                  if (!p) return '';
+                  return `<div class="flex gap-3 p-3 rounded-xl border border-slate-200"><div class="flex-1"><div class="font-bold text-xs">${esc(p.title)}</div><div class="text-[11px] text-slate-500 mb-2">Size: ${esc(item.size)} • ${esc(item.color)}</div><div class="flex items-center justify-between"><div class="flex items-center border rounded-lg"><button type="button" data-action="cart-qty" data-idx="${idx}" data-delta="-1" class="px-2 py-0.5 text-xs font-bold">−</button><span class="px-2 text-xs font-bold">${item.qty}</span><button type="button" data-action="cart-qty" data-idx="${idx}" data-delta="1" class="px-2 py-0.5 text-xs font-bold">+</button></div><span class="font-extrabold text-sm">${formatINR(p.price * item.qty)}</span></div><button type="button" data-action="cart-remove" data-idx="${idx}" class="text-[11px] font-semibold text-rose-600 mt-1.5">Remove</button></div></div>`;
+                }).join('') : '<div class="text-center py-14 text-sm text-slate-500">Your bag is empty.</div>'}
+              </div>
+              ${state.cart.length ? `
+                <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-3">
+                  <div class="flex gap-2">
+                    <input id="couponInput" value="${esc(ui.appliedCouponCode)}" placeholder="Promo code (e.g. TEE10)" class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase font-semibold" />
+                    <button type="button" data-action="apply-coupon" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">Apply</button>
+                  </div>
+                  <div class="flex justify-between font-extrabold text-base"><span>Total (Free Shipping)</span><span>${formatINR(totals.total)}</span></div>
+                  <button type="button" data-action="go-checkout" class="w-full bg-brand-accent text-white font-bold text-sm py-3 rounded-xl shadow-md">Proceed to Checkout</button>
+                </div>` : ''}
+            </div>
+          </div>`;
+      }
+
+      function renderModals() {
+        let out = '';
+        if (ui.ownerPinModalOpen) {
+          out += `
+            <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" data-backdrop="close-owner-pin">
+              <div class="bg-white card-radius max-w-sm w-full p-6 shadow-2xl">
+                <div class="flex items-center justify-between mb-3"><div class="font-extrabold">Owner Portal Access</div><button type="button" data-action="close-owner-pin"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                <p class="text-xs text-slate-500 mb-4">Your PIN is verified securely on the cloud backend server (never stored in index.html).</p>
+                <form id="ownerPinForm" class="space-y-3">
+                  <input name="pin" type="password" inputmode="numeric" autofocus required placeholder="Enter Owner PIN" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-center text-lg font-mono tracking-widest" />
+                  <button type="submit" ${ui.busy ? 'disabled' : ''} class="w-full bg-brand-primary text-white font-bold text-sm py-3 rounded-xl">${ui.busy ? 'Verifying...' : 'Unlock Owner Portal'}</button>
+                </form>
+              </div>
+            </div>`;
+        }
+        if (ui.authModalOpen) {
+          out += `
+            <div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" data-backdrop="close-auth">
+              <div class="bg-white card-radius max-w-sm w-full p-6 shadow-2xl">
+                <div class="flex items-center justify-between mb-4"><h2 class="text-lg font-extrabold">${ui.currentUser ? 'Your Cloud Account' : (ui.authTab === 'login' ? 'Sign In' : 'Create Account')}</h2><button type="button" data-action="close-auth"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+                ${ui.currentUser ? `
+                  <div class="space-y-3 text-sm">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border"><div class="font-bold">${esc(ui.currentUser.name)}</div><div class="text-xs text-slate-500">${esc(ui.currentUser.email)} • ${esc(ui.currentUser.phone)}</div></div>
+                    <button type="button" data-action="logout-user" class="w-full bg-rose-50 text-rose-700 font-bold text-xs py-2.5 rounded-xl border border-rose-200">Sign Out</button>
+                  </div>` : `
+                  <form id="authForm" class="space-y-3">
+                    ${ui.authTab === 'signup' ? `<input name="name" required placeholder="Full Name" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />` : ''}
+                    <input name="email" type="email" required placeholder="Email address" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+                    ${ui.authTab === 'signup' ? `<input name="phone" required placeholder="10-digit Mobile Number" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />` : ''}
+                    <input name="password" type="password" required placeholder="Password (min 6 chars)" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+                    <button type="submit" ${ui.busy ? 'disabled' : ''} class="w-full bg-brand-accent text-white font-bold text-sm py-3 rounded-xl">${ui.busy ? 'Please wait...' : (ui.authTab === 'login' ? 'Sign In' : 'Create Cloud Account')}</button>
+                  </form>
+                  <div class="text-center mt-4 text-xs text-slate-500">
+                    ${ui.authTab === 'login'
+                      ? `New here? <button type="button" data-action="switch-auth" data-tab="signup" class="font-bold text-brand-accent">Create an account</button>`
+                      : `Already have an account? <button type="button" data-action="switch-auth" data-tab="login" class="font-bold text-brand-accent">Sign in</button>`}
+                  </div>`}
+              </div>
+            </div>`;
+        }
+        if (ui.sizeGuideOpen) {
+          out += `
+            <div class="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" data-backdrop="close-size-guide">
+              <div class="bg-white card-radius max-w-lg w-full p-6 shadow-2xl">
+                <div class="flex justify-between mb-4"><h2 class="text-lg font-extrabold">T-Shirt Size Guide</h2><button type="button" data-action="close-size-guide"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+                <table class="w-full text-xs sm:text-sm"><thead><tr class="bg-slate-100 text-left"><th class="p-2">Size</th><th class="p-2">Chest</th><th class="p-2">Length</th><th class="p-2">Shoulder</th></tr></thead><tbody>${state.sizeChart.map(r => `<tr class="border-b"><td class="p-2 font-bold">${esc(r.size)}</td><td class="p-2">${esc(r.chest)}</td><td class="p-2">${esc(r.length)}</td><td class="p-2">${esc(r.shoulder)}</td></tr>`).join('')}</tbody></table>
+              </div>
+            </div>`;
+        }
+        if (ui.invoiceOrderId) {
+          const o = state.orders.find(x => x.id === ui.invoiceOrderId) || state.adminOrders.find(x => x.id === ui.invoiceOrderId);
+          if (o) {
+            out += `
+              <div class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" data-backdrop="close-invoice">
+                <div class="bg-white card-radius max-w-lg w-full p-6 shadow-2xl">
+                  <div id="invoicePrintArea">
+                    <div class="flex justify-between border-b pb-3 mb-3"><div class="font-extrabold text-lg">${esc(state.config.brandName)}</div><div class="text-right text-xs"><div class="font-bold">INVOICE ${esc(o.id)}</div><div>${esc(o.date)}</div></div></div>
+                    <div class="text-xs mb-3"><div class="font-bold">${esc(o.customer.name)} (${esc(o.customer.phone)})</div><div>${esc(o.customer.address)}, ${esc(o.customer.city)} - ${esc(o.customer.pincode)}</div></div>
+                    <table class="w-full text-xs mb-3">${o.items.map(it => `<tr class="border-b"><td class="py-1">${esc(it.title)} (${esc(it.size)}) × ${it.qty}</td><td class="py-1 text-right font-bold">${formatINR(it.price * it.qty)}</td></tr>`).join('')}</table>
+                    <div class="text-right font-extrabold">Total: ${formatINR(o.total)}</div>
+                  </div>
+                  <div class="flex justify-end gap-2 mt-4"><button type="button" data-action="close-invoice" class="px-4 py-2 rounded-xl border text-xs font-bold">Close</button><button type="button" data-action="print-invoice" class="bg-brand-primary text-white px-4 py-2 rounded-xl text-xs font-bold">Print</button></div>
+                </div>
+              </div>`;
+          }
+        }
+        if (ui.confirmModal) {
+          const m = ui.confirmModal;
+          out += `
+            <div class="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-4" data-backdrop="confirm-cancel">
+              <div class="bg-white card-radius max-w-sm w-full p-6 shadow-2xl">
+                <h3 class="font-extrabold text-base mb-2">${esc(m.title)}</h3>
+                <p class="text-xs text-slate-600 mb-5">${esc(m.message)}</p>
+                <div class="flex justify-end gap-2">
+                  <button type="button" data-action="confirm-cancel" class="px-4 py-2 rounded-xl border text-xs font-bold">Cancel</button>
+                  <button type="button" data-action="confirm-ok" class="${m.danger ? 'bg-rose-600' : 'bg-brand-accent'} text-white px-4 py-2 rounded-xl text-xs font-bold">${esc(m.confirmLabel || 'Confirm')}</button>
+                </div>
+              </div>
+            </div>`;
+        }
+        if (ui.lightboxImg) {
+          out += `<div class="fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4 cursor-zoom-out" data-action="close-lightbox"><img src="${esc(ui.lightboxImg)}" class="max-h-[90vh] max-w-[92vw] object-contain rounded-xl" /></div>`;
+        }
+        return out;
+      }
+
+      function renderFooter() {
+        const c = state.config;
+        return `
+          <footer class="bg-brand-primary text-slate-300 mt-auto pb-20 md:pb-0">
+            <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>${renderBrandLogo(true)}<p class="text-xs text-slate-400 mt-2">${esc(c.footerAbout)}</p></div>
+              <div class="text-xs text-slate-400 space-y-1">
+                <div>Email: <a href="mailto:${esc(c.email)}" class="underline">${esc(c.email)}</a></div>
+                <div>WhatsApp: <a href="https://wa.me/${esc(cleanWhatsApp(c.whatsapp))}" target="_blank" rel="noopener" class="underline">+${esc(cleanWhatsApp(c.whatsapp))}</a></div>
+              </div>
+            </div>
+            <div class="border-t border-white/10 py-4 px-4 text-center text-xs text-slate-400">
+              <span id="secretOwnerTrigger" class="cursor-default select-none">${esc(c.copyrightText)}</span>
+            </div>
+          </footer>
+          <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 grid grid-cols-4 py-2 text-[11px] font-semibold text-slate-600">
+            <button type="button" data-action="go-home" class="flex flex-col items-center gap-0.5 ${ui.view === 'home' ? 'text-brand-accent' : ''}"><i data-lucide="shirt" class="w-5 h-5"></i><span>Shop</span></button>
+            <button type="button" data-action="open-cart" class="flex flex-col items-center gap-0.5"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span>Cart (${state.cart.reduce((s, i) => s + i.qty, 0)})</span></button>
+            <button type="button" data-action="go-orders" class="flex flex-col items-center gap-0.5 ${ui.view === 'orders' ? 'text-brand-accent' : ''}"><i data-lucide="package" class="w-5 h-5"></i><span>Orders</span></button>
+            <button type="button" data-action="open-auth" class="flex flex-col items-center gap-0.5"><i data-lucide="user" class="w-5 h-5"></i><span>${ui.currentUser ? esc(ui.currentUser.name.split(' ')[0]) : 'Login'}</span></button>
+          </nav>`;
+      }
+
+      function render() {
+        applyTheme();
+        const app = document.getElementById('app');
+        let mainContent = '';
+        if (ui.view === 'owner' && ui.ownerUnlocked) mainContent = renderOwnerPortal();
+        else if (ui.view === 'product') mainContent = renderProductDetail();
+        else if (ui.view === 'checkout') mainContent = renderCheckout();
+        else if (ui.view === 'orders') mainContent = renderOrders();
+        else if (ui.view === 'wishlist') mainContent = renderWishlistView();
+        else mainContent = renderHome();
+
+        app.innerHTML = `${renderHeader()}<main class="flex-1 flex flex-col">${mainContent}</main>${renderFooter()}${renderCartDrawer()}${renderModals()}`;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+
+        const qrBox = document.getElementById('upiQrBox');
+        if (qrBox && typeof window.qrcode === 'function') {
+          try { const qr = window.qrcode(0, 'M'); qr.addData(qrBox.getAttribute('data-upi')); qr.make(); qrBox.innerHTML = qr.createImgTag(4, 4); } catch {}
+        }
+        bindInputs();
+      }
+
+      function bindInputs() {
+        ['desktopSearchInput', 'mobileSearchInput'].forEach(id => {
+          const inp = document.getElementById(id);
+          if (inp) inp.addEventListener('input', (e) => {
+            ui.searchQuery = e.target.value; ui.view = 'home'; render();
+            const r = document.getElementById(id); if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); }
+          });
+        });
+        const sz = document.getElementById('sizeFilterSelect'); if (sz) sz.onchange = (e) => { ui.selectedSizeFilter = e.target.value; render(); };
+        const ft = document.getElementById('fitFilterSelect'); if (ft) ft.onchange = (e) => { ui.selectedFitFilter = e.target.value; render(); };
+        const st = document.getElementById('sortSelect'); if (st) st.onchange = (e) => { ui.sortBy = e.target.value; render(); };
+
+        const pinTrigger = document.getElementById('secretOwnerTrigger');
+        if (pinTrigger) pinTrigger.onclick = () => {
+          ui.secretTapCount += 1;
+          clearTimeout(ui.secretTapTimer);
+          ui.secretTapTimer = setTimeout(() => { ui.secretTapCount = 0; }, 2000);
+          if (ui.secretTapCount >= 5) { ui.secretTapCount = 0; openOwnerGate(); }
+        };
+
+        const prodFiles = document.getElementById('prodImgFileInput');
+        if (prodFiles) prodFiles.onchange = async (e) => {
+          const files = Array.from(e.target.files || []);
+          const ep = ui.editingProductId ? state.products.find(x => x.id === ui.editingProductId) : null;
+          if (!ui.editingProductImages.length && ep) ui.editingProductImages = [...ep.images];
+          for (const f of files) { try { ui.editingProductImages.push(await compressImageFile(f, 800, 0.78)); } catch {} }
+          render();
+        };
+
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+          r.onchange = (e) => { ui.checkout.paymentMethod = e.target.value; render(); };
+        });
+
+        document.querySelectorAll('select[data-action="admin-order-status"]').forEach(sel => {
+          sel.onchange = async (e) => {
+            const orderId = sel.getAttribute('data-id');
+            const status = e.target.value;
+            try {
+              await apiCall('admin_update_order_status', { orderId, status });
+              const o = state.adminOrders.find(x => x.id === orderId);
+              if (o) o.status = status;
+              showToast(`Order ${orderId} updated to ${status}`, 'success');
+            } catch (err) { showToast(err.message, 'error'); }
+          };
+        });
+      }
+
+      document.addEventListener('click', async (e) => {
+        const backdropAction = e.target && e.target.getAttribute ? e.target.getAttribute('data-backdrop') : null;
+        const el = backdropAction ? e.target : (e.target.closest ? e.target.closest('[data-action]') : null);
+        if (!el) return;
+        const action = backdropAction || el.getAttribute('data-action');
+
+        if (action === 'go-home') { ui.view = 'home'; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
+        else if (action === 'go-orders') { ui.view = 'orders'; render(); }
+        else if (action === 'go-wishlist') { ui.view = 'wishlist'; render(); }
+        else if (action === 'open-cart') { ui.cartOpen = true; render(); }
+        else if (action === 'close-cart') { ui.cartOpen = false; render(); }
+        else if (action === 'open-size-guide') { ui.sizeGuideOpen = true; render(); }
+        else if (action === 'close-size-guide') { ui.sizeGuideOpen = false; render(); }
+        else if (action === 'open-auth') { ui.authModalOpen = true; render(); }
+        else if (action === 'open-login') { ui.authTab = 'login'; ui.authModalOpen = true; render(); }
+        else if (action === 'open-signup') { ui.authTab = 'signup'; ui.authModalOpen = true; render(); }
+        else if (action === 'close-auth') { ui.authModalOpen = false; render(); }
+        else if (action === 'switch-auth') { ui.authTab = el.getAttribute('data-tab'); render(); }
+        else if (action === 'close-owner-pin') { ui.ownerPinModalOpen = false; render(); }
+        else if (action === 'lock-owner') { ui.ownerUnlocked = false; ui.adminToken = ''; sessionStorage.removeItem(ADMIN_SESSION_KEY); ui.view = 'home'; render(); }
+        else if (action === 'owner-tab') { ui.ownerTab = el.getAttribute('data-tab'); render(); }
+        else if (action === 'clear-search') { ui.searchQuery = ''; render(); }
+        else if (action === 'select-category' || action === 'hero-cta') { ui.selectedCategory = el.getAttribute('data-cat') || 'All'; ui.view = 'home'; render(); }
+        else if (action === 'open-product') { openProduct(el.getAttribute('data-id')); }
+        else if (action === 'quick-add') { e.stopPropagation(); addToCart(el.getAttribute('data-id')); }
+        else if (action === 'toggle-wishlist') { e.stopPropagation(); toggleWishlist(el.getAttribute('data-id')); }
+        else if (action === 'open-lightbox') { ui.lightboxImg = el.getAttribute('data-img'); render(); }
+        else if (action === 'close-lightbox') { ui.lightboxImg = null; render(); }
+        else if (action === 'pd-img') { ui.productDetail.imgIndex = Number(el.getAttribute('data-idx')); render(); }
+        else if (action === 'pd-size') { ui.productDetail.size = el.getAttribute('data-size'); render(); }
+        else if (action === 'pd-color') { ui.productDetail.color = el.getAttribute('data-color'); render(); }
+        else if (action === 'pd-qty') { ui.productDetail.qty = Math.max(1, Math.min(10, ui.productDetail.qty + Number(el.getAttribute('data-delta')))); render(); }
+        else if (action === 'pd-add-cart') { addToCart(ui.activeProductId, ui.productDetail.size, ui.productDetail.color, ui.productDetail.qty, true); }
+        else if (action === 'go-checkout' || action === 'pd-buy-now') {
+          if (action === 'pd-buy-now') addToCart(ui.activeProductId, ui.productDetail.size, ui.productDetail.color, ui.productDetail.qty, false);
+          ui.cartOpen = false;
+          if (!ui.currentUser) {
+            ui.postAuthRedirect = 'checkout';
+            ui.authTab = 'login';
+            ui.authModalOpen = true;
+            showToast('Please login or sign up first to place an order', 'error');
+            render();
+            return;
+          }
+          ui.view = 'checkout';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        }
+        else if (action === 'logout-user') {
+          await apiCall('logout').catch(() => {});
+          ui.currentUser = null; ui.sessionToken = ''; localStorage.removeItem(SESSION_KEY);
+          state.orders = []; state.cart = []; state.wishlist = [];
+          ui.authModalOpen = false; showToast('Signed out'); render();
+        }
+        else if (action === 'cart-qty') {
+          const idx = Number(el.getAttribute('data-idx'));
+          const delta = Number(el.getAttribute('data-delta'));
+          if (state.cart[idx]) {
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            syncAccountToCloud(); render();
+          }
+        }
+        else if (action === 'cart-remove') { state.cart.splice(Number(el.getAttribute('data-idx')), 1); syncAccountToCloud(); render(); }
+        else if (action === 'apply-coupon') {
+          const inp = document.getElementById('couponInput');
+          const code = (inp ? inp.value : '').trim().toUpperCase();
+          const found = state.coupons.find(c => c.active && c.code.toUpperCase() === code);
+          if (!found) { showToast('Invalid coupon code', 'error'); return; }
+          ui.appliedCouponCode = found.code; showToast(`Coupon ${found.code} applied!`, 'success'); render();
+        }
+        else if (action === 'cancel-order') {
+          const orderId = el.getAttribute('data-id');
+          openConfirm('Cancel Order?', `Cancel order ${orderId}?`, 'Yes, Cancel', async () => {
+            try {
+              await apiCall('cancel_order', { orderId });
+              const o = state.orders.find(x => x.id === orderId);
+              if (o) o.status = 'Cancelled';
+              showToast(`Order ${orderId} cancelled`); render();
+            } catch (err) { showToast(err.message, 'error'); }
+          }, true);
+        }
+        else if (action === 'request-return') {
+          const orderId = el.getAttribute('data-id');
+          openConfirm('Request Exchange?', `Raise a size exchange request for ${orderId}?`, 'Submit', async () => {
+            try {
+              await apiCall('request_return', { orderId });
+              const o = state.orders.find(x => x.id === orderId);
+              if (o) o.status = 'Exchange Requested';
+              showToast(`Exchange requested for ${orderId}`, 'success'); render();
+            } catch (err) { showToast(err.message, 'error'); }
+          });
+        }
+        else if (action === 'open-invoice') { ui.invoiceOrderId = el.getAttribute('data-id'); render(); }
+        else if (action === 'close-invoice') { ui.invoiceOrderId = null; render(); }
+        else if (action === 'print-invoice') { window.print(); }
+        else if (action === 'confirm-cancel') { ui.confirmModal = null; render(); }
+        else if (action === 'confirm-ok') { const fn = ui.confirmModal && ui.confirmModal.onConfirm; ui.confirmModal = null; if (fn) await fn(); render(); }
+        else if (action === 'new-product') { ui.editingProductId = null; ui.editingProductImages = []; render(); }
+        else if (action === 'edit-product') {
+          const id = el.getAttribute('data-id');
+          const p = state.products.find(x => x.id === id);
+          ui.editingProductId = id; ui.editingProductImages = p ? [...p.images] : []; render();
+        }
+        else if (action === 'delete-product') {
+          const id = el.getAttribute('data-id');
+          openConfirm('Delete T-Shirt?', 'Remove this T-shirt from your live cloud store?', 'Delete', async () => {
+            state.products = state.products.filter(x => x.id !== id);
+            await saveStoreToCloud('T-shirt deleted live!');
+          }, true);
+        }
+        else if (action === 'remove-prod-img') { ui.editingProductImages.splice(Number(el.getAttribute('data-idx')), 1); render(); }
+        else if (action === 'add-prod-img-url') {
+          const inp = document.getElementById('prodImgUrlInput');
+          if (inp && inp.value.trim()) { ui.editingProductImages.push(inp.value.trim()); inp.value = ''; render(); }
+        }
+        else if (action === 'refresh-admin-orders') {
+          try { const res = await apiCall('admin_list_orders'); state.adminOrders = res.orders || []; showToast('Orders refreshed!', 'success'); render(); }
+          catch (err) { showToast(err.message, 'error'); }
+        }
+        else if (action === 'test-server-alert') {
+          try { const res = await apiCall('admin_test_alert'); showToast('Test alert sent to your phone!', 'success'); }
+          catch (err) { showToast(err.message, 'error'); }
+        }
+      });
+
+      document.addEventListener('submit', async (e) => {
+        const form = e.target;
+        e.preventDefault();
+        const fd = new FormData(form);
+
+        if (form.id === 'ownerPinForm') {
+          ui.busy = true; render();
+          try {
+            const res = await apiCall('admin_login', { pin: String(fd.get('pin') || '').trim() });
+            ui.adminToken = res.adminToken;
+            sessionStorage.setItem(ADMIN_SESSION_KEY, res.adminToken);
+            state.adminOrders = res.orders || [];
+            ui.ownerUnlocked = true;
+            ui.ownerPinModalOpen = false;
+            ui.view = 'owner';
+            showToast('Owner Portal unlocked via server!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { ui.busy = false; render(); }
+        }
+        else if (form.id === 'authForm') {
+          ui.busy = true; render();
+          try {
+            const act = ui.authTab === 'signup' ? 'signup' : 'login';
+            const res = await apiCall(act, {
+              name: String(fd.get('name') || '').trim(),
+              email: String(fd.get('email') || '').trim(),
+              phone: String(fd.get('phone') || '').trim(),
+              password: String(fd.get('password') || ''),
+              guestCart: state.cart,
+              guestWishlist: state.wishlist
+            });
+            ui.sessionToken = res.sessionToken;
+            localStorage.setItem(SESSION_KEY, res.sessionToken);
+            applyUserPayload(res.user, res.orders);
+            ui.authModalOpen = false;
+            if (ui.postAuthRedirect) { ui.view = ui.postAuthRedirect; ui.postAuthRedirect = null; }
+            showToast(`Welcome, ${res.user.name}!`, 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { ui.busy = false; render(); }
+        }
+        else if (form.id === 'checkoutForm') {
+          ui.busy = true; render();
+          try {
+            const res = await apiCall('create_order', {
+              items: state.cart,
+              couponCode: ui.appliedCouponCode,
+              paymentMethod: String(fd.get('paymentMethod') || ui.checkout.paymentMethod),
+              utr: String(fd.get('utr') || '').trim(),
+              customer: {
+                name: String(fd.get('name') || '').trim(),
+                phone: String(fd.get('phone') || '').trim(),
+                email: String(fd.get('email') || '').trim(),
+                address: String(fd.get('address') || '').trim(),
+                city: String(fd.get('city') || '').trim(),
+                pincode: String(fd.get('pincode') || '').trim()
+              }
+            });
+            state.orders.unshift(res.order);
+            state.cart = [];
+            ui.appliedCouponCode = '';
+            ui.view = 'orders';
+            showToast(`Order ${res.order.id} placed! Owner notified.`, 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { ui.busy = false; render(); }
+        }
+        else if (form.id === 'ownerProductForm') {
+          const sizes = fd.getAll('sizes');
+          const colors = String(fd.get('colors') || 'Black').split(',').map(s => s.trim()).filter(Boolean);
+          const existing = ui.editingProductId ? state.products.find(x => x.id === ui.editingProductId) : null;
+          const prod = {
+            id: existing ? existing.id : ('tee-' + Date.now()),
+            title: String(fd.get('title') || '').trim(),
+            brand: state.config.brandName,
+            category: String(fd.get('category') || state.categories[0]),
+            price: Number(fd.get('price') || 699),
+            mrp: Number(fd.get('mrp') || 1199),
+            stock: Number(fd.get('stock') || 20),
+            deliveryDays: Math.max(1, Number(fd.get('deliveryDays') || 3)),
+            fabric: String(fd.get('fabric') || '100% Cotton').trim(),
+            fit: String(fd.get('fit') || 'Regular'),
+            sizes: sizes.length ? sizes : ['M', 'L'],
+            colors: colors.length ? colors : ['Black'],
+            description: String(fd.get('description') || '').trim(),
+            images: ui.editingProductImages.length ? [...ui.editingProductImages] : (existing ? existing.images : []),
+            reviews: existing ? existing.reviews : [],
+            qa: existing ? existing.qa : []
+          };
+          if (existing) state.products[state.products.findIndex(x => x.id === existing.id)] = prod;
+          else state.products.unshift(prod);
+          ui.editingProductId = null; ui.editingProductImages = [];
+          await saveStoreToCloud('T-shirt saved live on cloud server!');
+        }
+        else if (form.id === 'ownerBrandForm') {
+          state.config.brandName = String(fd.get('brandName') || 'NextKart').trim();
+          state.config.tagline = String(fd.get('tagline') || '').trim();
+          state.config.whatsapp = String(fd.get('whatsapp') || '').trim();
+          state.config.email = String(fd.get('email') || '').trim();
+          state.config.announcementText = String(fd.get('announcementText') || '').trim();
+          state.config.theme.primary = String(fd.get('themePrimary') || '#111827');
+          state.config.theme.accent = String(fd.get('themeAccent') || '#ea580c');
+          await saveStoreToCloud('Brand & theme saved live!');
+        }
+        else if (form.id === 'ownerCommerceForm') {
+          state.config.upiId = String(fd.get('upiId') || '').trim();
+          state.config.upiName = String(fd.get('upiName') || '').trim();
+          await saveStoreToCloud('UPI settings saved live!');
+        }
+        else if (form.id === 'addReviewForm') {
+          try {
+            const res = await apiCall('add_review', {
+              productId: ui.activeProductId,
+              user: String(fd.get('user') || '').trim(),
+              rating: Number(fd.get('rating') || 5),
+              text: String(fd.get('text') || '').trim()
+            });
+            applyStoreData(res.store); showToast('Review posted!', 'success'); render();
+          } catch (err) { showToast(err.message, 'error'); }
+        }
+        else if (form.id === 'addQaForm') {
+          try {
+            const res = await apiCall('add_qa', {
+              productId: ui.activeProductId,
+              user: ui.currentUser ? ui.currentUser.name : 'Customer',
+              q: String(fd.get('q') || '').trim()
+            });
+            applyStoreData(res.store); showToast('Question posted!', 'success'); render();
+          } catch (err) { showToast(err.message, 'error'); }
+        }
+      });
+
+      bootstrapApp();
+    })();
+  </script>
+</body>
+</html>
