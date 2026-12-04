@@ -1,5 +1,5 @@
 {
-  "publishedAt": 1796391129604,
+  "publishedAt": 1796391410436,
   "config": {
     "brandName": "NextKart",
     "tagline": "Premium T-Shirts",
@@ -13,7 +13,7 @@
     "upiId": "8617658372@ybl",
     "upiName": "NextKart Tees",
     "ownerPinHash": "589bc071cb76ea86c1c2eb9559496160ff1a26728a24e5e480a71d3ae8e652b7",
-    "announcementText": "Free shipping on T-shirt orders above ₹499 • Use code TEE10 for 10% OFF",
+    "announcementText": "Free shipping• Use code TEE10 for 10% OFF",
     "maintenanceNotice": "We are restocking new oversized drops — orders placed today ship within 24 hours.",
     "freeShippingThreshold": 0,
     "shippingCharge": 0,
@@ -206,7 +206,7 @@
       "category": "Oversized",
       "price": 399,
       "mrp": 799,
-      "stock": 25,
+      "stock": 24,
       "deliveryDays": 5,
       "deliveryNote": "",
       "fabric": "220 GSM 100% Combed Cotton",
