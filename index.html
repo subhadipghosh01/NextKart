@@ -134,6 +134,13 @@
     (function () {
       'use strict';
 
+      window.addEventListener('error', function (ev) {
+        const app = document.getElementById('app');
+        if (app && !app.innerHTML.trim()) {
+          app.innerHTML = '<div style="padding:24px;font-family:sans-serif;max-width:480px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;"><h2 style="margin:0 0 8px;color:#dc2626;font-size:18px;">Store Load Error</h2><p style="font-size:13px;color:#475569;margin:0 0 12px;">' + String(ev.message || 'Unknown error') + '</p><button onclick="localStorage.clear();location.reload();" style="background:#111827;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;">Reset Cache & Reload</button></div>';
+        }
+      });
+
       const STORAGE_KEY = 'nextkart_tshirt_store_v2';
       const AUTH_SALT = 'nk_v2_salt_';
       const DEFAULT_PIN_HASH = '589bc071cb76ea86c1c2eb9559496160ff1a26728a24e5e480a71d3ae8e652b7';
@@ -237,6 +244,225 @@
             deliveryEstimateText: '3–5 business days across India',
             returnDays: 7,
             returnPolicyText: 'Easy 7-day size exchange or return on unworn T-shirts with tags intact.',
+            shippingPolicyText: 'Orders are packed and shipped within 24 hours from West Bengal with tracking updates.',
+            footerAbout: 'Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.',
+            copyrightText: '© 2026 NextKart Tees. All rights reserved.',
+            gaMeasurementId: '',
+            tawkPropertyId: '',
+            theme: {
+              primary: '#111827',
+              secondary: '#1f2937',
+              accent: '#ea580c',
+              bg: '#f8fafc',
+              radius: '12px'
+            }
+          },
+          features: {
+            announcementBar: true,
+            heroCarousel: true,
+            categoryStrip: true,
+            searchBar: true,
+            sizeFitFilters: true,
+            pincodeChecker: true,
+            sizeGuide: true,
+            wishlist: true,
+            reviews: true,
+            qa: true,
+            recentlyViewed: true,
+            coupons: true,
+            saveForLater: true,
+            freeShippingBar: true,
+            customerAccounts: true,
+            floatingWhatsapp: true,
+            directWhatsappOrder: true,
+            upiPayment: true,
+            codPayment: true,
+            maintenanceBanner: false
+          },
+          categories: ['Oversized', 'Graphic Tees', 'Solid Basics', 'Polo Tees', 'Acid Wash'],
+          heroSlides: [
+            {
+              id: 'hero-1',
+              tag: 'NEW COLLECTION',
+              title: 'Everyday Cotton T-Shirts',
+              subtitle: 'Comfortable 100% cotton oversized, graphic, solid, and polo tees made for daily wear.',
+              ctaText: 'Browse T-Shirts',
+              ctaCategory: 'All',
+              bgGradient: 'linear-gradient(125deg, #111827 0%, #1e293b 55%, #334155 100%)',
+              image: ''
+            },
+            {
+              id: 'hero-2',
+              tag: 'FREE SHIPPING ON ALL ORDERS',
+              title: 'Fresh Fits, Honest Prices',
+              subtitle: 'Pre-shrunk cotton T-shirts with easy 7-day size exchange and fast shipping across India.',
+              ctaText: 'Shop Oversized',
+              ctaCategory: 'Oversized',
+              bgGradient: 'linear-gradient(125deg, #14261c 0%, #1e3a2b 60%, #2d4f3d 100%)',
+              image: ''
+            }
+          ],
+          coupons: [
+            { id: 'c1', code: 'TEE10', type: 'percent', value: 10, minOrder: 599, active: true, desc: '10% off on orders above ₹599' },
+            { id: 'c2', code: 'FIRST100', type: 'flat', value: 100, minOrder: 899, active: true, desc: 'Flat ₹100 off on orders above ₹899' }
+          ],
+          sizeChart: [
+            { size: 'XS', chest: '36"', length: '26"', shoulder: '16.5"' },
+            { size: 'S', chest: '38"', length: '27"', shoulder: '17.5"' },
+            { size: 'M', chest: '40"', length: '28"', shoulder: '18.5"' },
+            { size: 'L', chest: '42"', length: '29"', shoulder: '19.5"' },
+            { size: 'XL', chest: '44"', length: '30"', shoulder: '20.5"' },
+            { size: 'XXL', chest: '46"', length: '31"', shoulder: '21.5"' }
+          ],
+          faqs: [
+            { id: 'f1', q: 'Are your T-shirts pre-shrunk?', a: 'Yes, all our 180–240 GSM cotton T-shirts are bio-washed and pre-shrunk to maintain their fit after washing.' },
+            { id: 'f2', q: 'How do I pick between Regular and Oversized fit?', a: 'Order your usual size for the intended relaxed drop-shoulder drape on Oversized tees, or size down one for a closer fit.' },
+            { id: 'f3', q: 'Can I exchange a T-shirt if the size does not fit?', a: 'Absolutely. You can request a free size exchange within 7 days of delivery as long as tags are intact.' }
+          ],
+          products: [],
+          orders: [],
+          users: [],
+          cart: [],
+          savedForLater: [],
+          wishlist: [],
+          recentlyViewed: [],
+          hasLocalDraft: false,
+          localDraftAt: 0
+        };
+      }
+
+      function loadState() {
+        const def = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          return {
+            ...def,
+            ...parsed,
+            config: {
+              ...def.config,
+              ...(parsed.config || {}),
+              theme: { ...def.config.theme, ...((parsed.config && parsed.config.theme) || {}) }
+            },
+            features: { ...def.features, ...(parsed.features || {}) },
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : def.categories,
+            heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length ? parsed.heroSlides : def.heroSlides,
+            coupons: Array.isArray(parsed.coupons) ? parsed.coupons : def.coupons,
+            sizeChart: Array.isArray(parsed.sizeChart) && parsed.sizeChart.length ? parsed.sizeChart : def.sizeChart,
+            faqs: Array.isArray(parsed.faqs) ? parsed.faqs : def.faqs,
+            products: Array.isArray(parsed.products) ? parsed.products : def.products,
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+            savedForLater: Array.isArray(parsed.savedForLater) ? parsed.savedForLater : [],
+            wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+            recentlyViewed: Array.isArray(parsed.recentlyViewed) ? parsed.recentlyViewed : []
+          };
+        } catch {
+          return def;
+        }
+      }
+
+      let state = loadState();
+      // Remove any legacy plain-text PIN or passwords from older localStorage snapshots
+      if (state.config && 'ownerPin' in state.config) {
+        delete state.config.ownerPin;
+      }
+      // Enforce 100% free shipping across all items (overrides any older cached shipping fees)
+      if (state.config) {
+        state.config.freeShippingThreshold = 0;
+        state.config.shippingCharge = 0;
+        if (/above\s*₹?999/i.test(state.config.announcementText || '')) {
+          state.config.announcementText = 'FREE shipping on every T-shirt order across India • Use code TEE10 for 10% OFF';
+        }
+      }
+      if (Array.isArray(state.heroSlides)) {
+        state.heroSlides.forEach(s => {
+          if (s && /above\s*₹?999/i.test(s.tag || '')) s.tag = 'FREE SHIPPING ON ALL ORDERS';
+        });
+      }
+      if (Array.isArray(state.users)) {
+        state.users.forEach(u => { if ('password' in u) delete u.password; });
+      }
+
+      function saveState(isOwnerChange = false) {
+        if (isOwnerChange) {
+          state.hasLocalDraft = true;
+          state.localDraftAt = Date.now();
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Storage quota or restricted iframe sandbox — keep state in memory
+        }
+      }
+
+      function buildPublicCatalogPayload() {
+        const publicConfig = { ...state.config };
+        return {
+          publishedAt: Date.now(),
+          config: publicConfig,
+          features: state.features,
+          categories: state.categories,
+          heroSlides: state.heroSlides,
+          coupons: state.coupons,
+          sizeChart: state.sizeChart,
+          faqs: state.faqs,
+          products: state.products
+        };
+      }
+
+      const GH_SYNC_KEY = 'nextkart_gh_sync_v1';
+
+      function detectGitHubPagesRepo() {
+        try {
+          const host = (window.location.hostname || '').toLowerCase();
+          if (host.endsWith('.github.io')) {
+            const owner = host.replace(/\.github\.io$/, '');
+            const seg = (window.location.pathname || '').split('/').filter(Boolean)[0] || '';
+            const repo = seg && !seg.includes('.') ? seg : host;
+            return { owner, repo };
+          }
+        } catch {}
+        return { owner: '', repo: '' };
+      }
+
+      function loadGhSync() {
+        const detected = detectGitHubPagesRepo();
+        const def = { owner: detected.owner || 'subhadipghosh01', repo: detected.repo || 'NextKart', branch: 'main', token: '' };
+        try {
+          const raw = localStorage.getItem(GH_SYNC_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          return {
+            owner: (parsed.owner || detected.owner || '').trim(),
+            repo: (parsed.repo || detected.repo || '').trim(),
+            branch: (parsed.branch || 'main').trim(),
+            token: (parsed.token || '').trim()
+          };
+        } catch {
+          return def;
+        }
+      }
+
+      function saveGhSync(cfg) {
+        try {
+          localStorage.setItem(GH_SYNC_KEY, JSON.stringify(cfg));
+        } catch {}
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      asyn returnPolicyText: 'Easy 7-day size exchange or return on unworn T-shirts with tags intact.',
             shippingPolicyText: 'Orders are packed and shipped within 24 hours from West Bengal with tracking updates.',
             footerAbout: 'Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.',
             copyrightText: '© 2026 NextKart Tees. All rights reserved.',
