@@ -1,5 +1,5 @@
 {
-  "publishedAt": 1796390991010,
+  "publishedAt": 1796391129604,
   "config": {
     "brandName": "NextKart",
     "tagline": "Premium T-Shirts",
@@ -175,7 +175,7 @@
       "deliveryDays": 7,
       "deliveryNote": "",
       "fabric": "220 GSM 100% Combed Cotton",
-      "fit": "Oversized",
+      "fit": "Regular",
       "sizes": [
         "S",
         "M",
