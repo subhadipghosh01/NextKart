@@ -2,26 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-  <meta name="theme-color" content="#111827" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>NextKart — Premium Cotton T-Shirts | Free Shipping Across India</title>
-  <meta id="metaDescription" name="description" content="Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at NextKart. Free shipping across India, easy 7-day size exchange, UPI & COD available." />
-  <link id="canonicalLink" rel="canonical" href="https://nextkart.github.io/" />
-  <meta id="ogTitle" property="og:title" content="NextKart — Premium Cotton T-Shirts" />
-  <meta id="ogDescription" property="og:description" content="Everyday 180–240 GSM bio-washed cotton T-shirts with free shipping, UPI & COD across India." />
-  <meta id="ogUrl" property="og:url" content="https://nextkart.github.io/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextKart — Premium T-Shirts</title>
+  <meta name="description" content="Shop 100% combed cotton oversized, graphic, solid, and polo T-shirts at NextKart. Fast shipping across India, easy 7-day size exchange, UPI & COD available." />
+  <meta property="og:title" content="NextKart — Premium Cotton T-Shirts" />
+  <meta property="og:description" content="Everyday 180–240 GSM bio-washed cotton T-shirts with UPI & COD across India." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://unpkg.com" />
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <script id="structuredData" type="application/ld+json">{}</script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     :root {
       --brand-primary: #111827;
@@ -33,25 +25,12 @@
       --brand-radius: 12px;
     }
     * { box-sizing: border-box; }
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      overflow-x: clip;
-    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--brand-bg);
       color: #0f172a;
       margin: 0;
-      width: 100%;
       -webkit-font-smoothing: antialiased;
-    }
-    #app, main {
-      max-width: 100%;
-      overflow-x: clip;
-    }
-    img, svg, video {
-      max-width: 100%;
     }
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -106,19 +85,6 @@
     .toggle-switch[data-on="false"] {
       background-color: #cbd5e1;
     }
-    button, a {
-      touch-action: manipulation;
-    }
-    .overflow-x-auto, .overflow-y-auto {
-      -webkit-overflow-scrolling: touch;
-    }
-    @media (max-width: 767px) {
-      input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
-      select,
-      textarea {
-        font-size: 16px !important;
-      }
-    }
     @media print {
       body * { visibility: hidden; }
       #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
@@ -126,7 +92,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen min-h-[100dvh] flex flex-col">
+<body class="min-h-screen flex flex-col">
   <div id="app" class="flex-1 flex flex-col"></div>
   <div id="toastContainer" class="fixed bottom-20 md:bottom-6 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -230,13 +196,278 @@
             upiId: '8617658372@ybl',
             upiName: 'NextKart Tees',
             ownerPinHash: DEFAULT_PIN_HASH,
-            announcementText: 'FREE shipping on every T-shirt order across India • Use code TEE10 for 10% OFF',
+            announcementText: 'Free shipping on T-shirt orders above ₹999 • Use code TEE10 for 10% OFF',
             maintenanceNotice: 'We are restocking new oversized drops — orders placed today ship within 24 hours.',
-            freeShippingThreshold: 0,
-            shippingCharge: 0,
+            freeShippingThreshold: 999,
+            shippingCharge: 79,
             deliveryEstimateText: '3–5 business days across India',
             returnDays: 7,
             returnPolicyText: 'Easy 7-day size exchange or return on unworn T-shirts with tags intact.',
+            shippingPolicyText: 'Orders are packed and shipped within 24 hours from West Bengal with tracking updates.',
+            footerAbout: 'Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.',
+            copyrightText: '© 2026 NextKart Tees. All rights reserved.',
+            gaMeasurementId: '',
+            tawkPropertyId: '',
+            theme: {
+              primary: '#111827',
+              secondary: '#1f2937',
+              accent: '#ea580c',
+              bg: '#f8fafc',
+              radius: '12px'
+            }
+          },
+          features: {
+            announcementBar: true,
+            heroCarousel: true,
+            categoryStrip: true,
+            searchBar: true,
+            sizeFitFilters: true,
+            pincodeChecker: true,
+            sizeGuide: true,
+            wishlist: true,
+            reviews: true,
+            qa: true,
+            recentlyViewed: true,
+            coupons: true,
+            saveForLater: true,
+            freeShippingBar: true,
+            customerAccounts: true,
+            floatingWhatsapp: true,
+            directWhatsappOrder: true,
+            upiPayment: true,
+            codPayment: true,
+            maintenanceBanner: false
+          },
+          categories: ['Oversized', 'Graphic Tees', 'Solid Basics', 'Polo Tees', 'Acid Wash'],
+          heroSlides: [
+            {
+              id: 'hero-1',
+              tag: 'NEW COLLECTION',
+              title: 'Everyday Cotton T-Shirts',
+              subtitle: 'Comfortable 100% cotton oversized, graphic, solid, and polo tees made for daily wear.',
+              ctaText: 'Browse T-Shirts',
+              ctaCategory: 'All',
+              bgGradient: 'linear-gradient(125deg, #111827 0%, #1e293b 55%, #334155 100%)',
+              image: ''
+            },
+            {
+              id: 'hero-2',
+              tag: 'FREE SHIPPING ABOVE ₹999',
+              title: 'Fresh Fits, Honest Prices',
+              subtitle: 'Pre-shrunk cotton T-shirts with easy 7-day size exchange and fast shipping across India.',
+              ctaText: 'Shop Oversized',
+              ctaCategory: 'Oversized',
+              bgGradient: 'linear-gradient(125deg, #14261c 0%, #1e3a2b 60%, #2d4f3d 100%)',
+              image: ''
+            }
+          ],
+          coupons: [
+            { id: 'c1', code: 'TEE10', type: 'percent', value: 10, minOrder: 599, active: true, desc: '10% off on orders above ₹599' },
+            { id: 'c2', code: 'FIRST100', type: 'flat', value: 100, minOrder: 899, active: true, desc: 'Flat ₹100 off on orders above ₹899' }
+          ],
+          sizeChart: [
+            { size: 'XS', chest: '36"', length: '26"', shoulder: '16.5"' },
+            { size: 'S', chest: '38"', length: '27"', shoulder: '17.5"' },
+            { size: 'M', chest: '40"', length: '28"', shoulder: '18.5"' },
+            { size: 'L', chest: '42"', length: '29"', shoulder: '19.5"' },
+            { size: 'XL', chest: '44"', length: '30"', shoulder: '20.5"' },
+            { size: 'XXL', chest: '46"', length: '31"', shoulder: '21.5"' }
+          ],
+          faqs: [
+            { id: 'f1', q: 'Are your T-shirts pre-shrunk?', a: 'Yes, all our 180–240 GSM cotton T-shirts are bio-washed and pre-shrunk to maintain their fit after washing.' },
+            { id: 'f2', q: 'How do I pick between Regular and Oversized fit?', a: 'Order your usual size for the intended relaxed drop-shoulder drape on Oversized tees, or size down one for a closer fit.' },
+            { id: 'f3', q: 'Can I exchange a T-shirt if the size does not fit?', a: 'Absolutely. You can request a free size exchange within 7 days of delivery as long as tags are intact.' }
+          ],
+          products: [],
+          orders: [],
+          users: [],
+          cart: [],
+          savedForLater: [],
+          wishlist: [],
+          recentlyViewed: [],
+          hasLocalDraft: false,
+          localDraftAt: 0
+        };
+      }
+
+      function loadState() {
+        const def = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          const parsed = JSON.parse(raw);
+          return {
+            ...def,
+            ...parsed,
+            config: {
+              ...def.config,
+              ...(parsed.config || {}),
+              theme: { ...def.config.theme, ...((parsed.config && parsed.config.theme) || {}) }
+            },
+            features: { ...def.features, ...(parsed.features || {}) },
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : def.categories,
+            heroSlides: Array.isArray(parsed.heroSlides) && parsed.heroSlides.length ? parsed.heroSlides : def.heroSlides,
+            coupons: Array.isArray(parsed.coupons) ? parsed.coupons : def.coupons,
+            sizeChart: Array.isArray(parsed.sizeChart) && parsed.sizeChart.length ? parsed.sizeChart : def.sizeChart,
+            faqs: Array.isArray(parsed.faqs) ? parsed.faqs : def.faqs,
+            products: Array.isArray(parsed.products) ? parsed.products : def.products,
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+            savedForLater: Array.isArray(parsed.savedForLater) ? parsed.savedForLater : [],
+            wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+            recentlyViewed: Array.isArray(parsed.recentlyViewed) ? parsed.recentlyViewed : []
+          };
+        } catch {
+          return def;
+        }
+      }
+
+      let state = loadState();
+      // Remove any legacy plain-text PIN or passwords from older localStorage snapshots
+      if (state.config && 'ownerPin' in state.config) {
+        delete state.config.ownerPin;
+      }
+      if (Array.isArray(state.users)) {
+        state.users.forEach(u => { if ('password' in u) delete u.password; });
+      }
+
+      function saveState(isOwnerChange = false) {
+        if (isOwnerChange) {
+          state.hasLocalDraft = true;
+          state.localDraftAt = Date.now();
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Storage quota or restricted iframe sandbox — keep state in memory
+        }
+      }
+
+      function buildPublicCatalogPayload() {
+        const publicConfig = { ...state.config };
+        return {
+          publishedAt: Date.now(),
+          config: publicConfig,
+          features: state.features,
+          categories: state.categories,
+          heroSlides: state.heroSlides,
+          coupons: state.coupons,
+          sizeChart: state.sizeChart,
+          faqs: state.faqs,
+          products: state.products
+        };
+      }
+
+      async function loadLiveCatalog(force = false) {
+        try {
+          const res = await fetch('./products.json?v=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return false;
+          const live = await res.json();
+          if (!live) return false;
+
+          const liveProducts = Array.isArray(live) ? live : (Array.isArray(live.products) ? live.products : null);
+          const publishedAt = (!Array.isArray(live) && Number(live.publishedAt)) ? Number(live.publishedAt) : 0;
+
+          const shouldSync = force || !state.hasLocalDraft || state.products.length === 0 || (publishedAt > (state.localDraftAt || 0));
+          if (!shouldSync) return false;
+
+          if (liveProducts) state.products = liveProducts;
+          if (!Array.isArray(live)) {
+            if (live.config && typeof live.config === 'object') {
+              const safeCfg = { ...live.config };
+              delete safeCfg.ownerPin;
+              state.config = {
+                ...state.config,
+                ...safeCfg,
+                theme: { ...state.config.theme, ...(safeCfg.theme || {}) }
+              };
+            }
+            if (live.features && typeof live.features === 'object') {
+              state.features = { ...state.features, ...live.features };
+            }
+            if (Array.isArray(live.categories) && live.categories.length) state.categories = live.categories;
+            if (Array.isArray(live.heroSlides) && live.heroSlides.length) state.heroSlides = live.heroSlides;
+            if (Array.isArray(live.coupons)) state.coupons = live.coupons;
+            if (Array.isArray(live.sizeChart) && live.sizeChart.length) state.sizeChart = live.sizeChart;
+            if (Array.isArray(live.faqs)) state.faqs = live.faqs;
+          }
+          state.hasLocalDraft = false;
+          if (publishedAt) state.localDraftAt = publishedAt;
+          saveState(false);
+          initThirdPartyWidgets();
+          render();
+          return true;
+        } catch {
+          // Offline or local file:// mode without products.json — fall back to localStorage silently
+          return false;
+        }
+      }
+
+      const ui = {
+        view: 'home', // 'home' | 'product' | 'checkout' | 'orders' | 'wishlist' | 'owner'
+        activeProductId: null,
+        selectedCategory: 'All',
+        selectedSizeFilter: 'All',
+        selectedFitFilter: 'All',
+        searchQuery: '',
+        sortBy: 'featured',
+        heroIndex: 0,
+        cartOpen: false,
+        sizeGuideOpen: false,
+        sizeUnit: 'in', // 'in' | 'cm'
+        authModalOpen: false,
+        authTab: 'login',
+        currentUser: null,
+        lightboxImg: null,
+        invoiceOrderId: null,
+        activePolicyModal: null, // 'privacy' | 'terms' | 'shipping' | null
+        ownerPinModalOpen: false,
+        ownerUnlocked: false,
+        ownerTab: 'overview', // 'overview' | 'brand' | 'features' | 'hero' | 'products' | 'commerce' | 'orders'
+        editingProductId: null,
+        editingProductImages: [],
+        editingHeroId: null,
+        confirmModal: null, // { title, message, confirmLabel, danger, onConfirm }
+        appliedCouponCode: '',
+        pincodeInput: state.config.defaultPincode || '713301',
+        pincodeChecked: false,
+        productDetail: {
+          imgIndex: 0,
+          size: '',
+          color: '',
+          qty: 1
+        },
+        checkout: {
+          name: '',
+          phone: '',
+          email: '',
+          address: '',
+          city: '',
+          pincode: state.config.defaultPincode || '713301',
+          paymentMethod: 'upi',
+          utr: ''
+        },
+        secretTapCount: 0,
+        secretTapTimer: null,
+        pinFailedAttempts: 0,
+        pinLockedUntil: 0
+      };
+
+      function applyTheme() {
+        const t = state.config.theme;
+        const root = document.documentElement;
+        root.style.setProperty('--brand-primary', t.primary || '#111827');
+        root.style.setProperty('--brand-secondary', t.secondary || '#1f2937');
+        root.style.setProperty('--brand-accent', t.accent || '#ea580c');
+        root.style.setProperty('--brand-accent-hover', darkenHex(t.accent || '#ea580c', 0.14));
+        root.style.setProperty('--brand-bg', t.bg || '#f8fafc');
+        root.style.setProperty('--brand-radius', t.radius || '12px');
+        document.title = `${state.config.brandName} — ${state.config.tagline}`;
+      }
+
+      let loadedGaId = '';
+eturn on unworn T-shirts with tags intact.',
             shippingPolicyText: 'Orders are packed and shipped within 24 hours from West Bengal with tracking updates.',
             footerAbout: 'Everyday cotton T-shirts designed for comfort, clean fits, and regular wear.',
             copyrightText: '© 2026 NextKart Tees. All rights reserved.',
